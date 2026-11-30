@@ -10,11 +10,11 @@ assert.match(store, /private static AppData\? SharedData/,
   'all windows in one process must share one settings model');
 assert.match(store, /lock \(Sync\)/,
   'settings load and save must be serialized');
-assert.match(store, /TryLoad\(_path\) \?\? TryLoad\(BackupPath\)/,
+assert.match(store, /SharedData = TryLoad\(_path\);[\s\S]*SharedData \?\?= TryLoad\(BackupPath\)/,
   'a damaged primary settings file must recover from its backup');
-assert.match(store, /File\.WriteAllText\(temporary/,
+assert.match(store, /new FileStream\(temporary, FileMode\.CreateNew/,
   'settings must be written to a temporary file first');
-assert.match(store, /File\.Replace\(temporary, _path, BackupPath/,
+assert.match(store, /File\.Replace\(temporary, _path, preserveBackup \? null : BackupPath/,
   'an existing profile must be replaced atomically with a backup');
 assert.doesNotMatch(store, /File\.WriteAllText\(_path/,
   'settings must never be truncated in place');

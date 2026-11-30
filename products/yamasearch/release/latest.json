@@ -1,7 +1,7 @@
 {
   "product": "YamaSearch",
-  "version": "0.3.34",
-  "notes": "Spolehlivější účet YamaSearch se Supabase: po skutečném přihlášení aplikace inicializuje databázový profil a nastavení synchronizace, takže aktivní používání už nezůstává pro bezplatný projekt neviditelné. Dočasně nedostupný nebo uspávaný server nezruší uložené přihlášení a prohlížeč bezpečně pokračuje v offline režimu. Bez časovačů a umělého keep-alive provozu.",
+  "version": "0.3.35",
+  "notes": "Obnova více oken a připnutých karet, průběžné ukládání relace, znovuotevření zavřené karty přes Ctrl+Shift+T a úspornější práce s neaktivními kartami. Vylepšená obnova profilu ze zálohy a kontrola staženého instalátoru před spuštěním.",
   "portableUrl": "https://updates.yamachat.eu/yamasearch/YamaSearch-Portable-latest.zip",
   "installerUrl": "https://updates.yamachat.eu/yamasearch/YamaSearch-Setup-latest.exe"
 }

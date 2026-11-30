@@ -70,9 +70,22 @@ public partial class App : Application
         if (!privateWindow && !appMode)
             _ = InitializeAccountServiceAsync();
 
-        var window = new MainWindow(startupUrl, appMode, siteAppId, manageAppId, privateWindow);
+        var sessions = new List<WindowSession>();
+        if (!privateWindow && !appMode && string.IsNullOrWhiteSpace(startupUrl) && string.IsNullOrWhiteSpace(manageAppId))
+        {
+            var data = new SettingsStore().Data;
+            if (data.RestorePreviousSession)
+            {
+                sessions.AddRange((data.LastSessionWindows ?? []).Where(s => s?.Tabs?.Count > 0));
+                if (sessions.Count == 0 && data.LastSessionTabs?.Count > 0)
+                    sessions.Add(new(data.LastSessionTabs, data.LastSessionActiveIndex, data.LastSessionPinnedCount));
+            }
+        }
+        var window = new MainWindow(startupUrl, appMode, siteAppId, manageAppId, privateWindow, startupSession: sessions.FirstOrDefault());
         MainWindow = window;
         window.Show();
+        foreach (var session in sessions.Skip(1))
+            new MainWindow(startupSession: session) { ShowActivated = false }.Show();
     }
 
     private static async Task InitializeAccountServiceAsync()

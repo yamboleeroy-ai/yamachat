@@ -84,7 +84,7 @@ internal static class AccountDiagnostics
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "YamaSearch");
             Directory.CreateDirectory(directory);
-            var message = $"{DateTimeOffset.Now:O}\t{operation}\t{error.GetType().FullName}\t0x{error.HResult:X8}\t{error.Message}{Environment.NewLine}{error.StackTrace}{Environment.NewLine}";
+            var message = $"{DateTimeOffset.Now:O}\t{operation}\t{error.GetType().FullName}\t0x{error.HResult:X8}{Environment.NewLine}";
             File.AppendAllText(Path.Combine(directory, "account-diagnostics.log"), message);
         }
         catch

@@ -17,6 +17,7 @@ public partial class AccountWindow : Window
     public AccountWindow(AccountService accounts, SettingsStore settings, bool privateWindow)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) => MainWindow.FitDialogToOwnerMonitor(this);
         _accounts = accounts;
         _settings = settings;
         _privateWindow = privateWindow;

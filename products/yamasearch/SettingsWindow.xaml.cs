@@ -20,6 +20,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow(SettingsStore settings, CoreWebView2Profile? profile, AccountService accounts, bool privateWindow)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) => MainWindow.FitDialogToOwnerMonitor(this);
         _settings = settings;
         _profile = profile;
         _accounts = accounts;
@@ -153,6 +154,8 @@ public partial class SettingsWindow : Window
         if (!_settings.Data.RestorePreviousSession)
         {
             _settings.Data.LastSessionTabs = [];
+            _settings.Data.LastSessionWindows = [];
+            _settings.Data.LastSessionPinnedCount = 0;
             _settings.Data.LastSessionActiveIndex = 0;
         }
         RestartRequired = _settings.Data.HardwareAccelerationEnabled != _originalHardwareAcceleration;

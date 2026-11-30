@@ -33,6 +33,7 @@ public partial class MainWindow : Window
     private readonly SettingsStore _settings = new();
     private readonly string? _startupUrl;
     private readonly bool _siteAppMode;
+    private readonly LinkedList<string> _recentlyClosed = new();
     private readonly string? _siteAppId;
     private readonly string? _manageAppId;
     private readonly bool _isPrivateWindow;
@@ -41,7 +42,7 @@ public partial class MainWindow : Window
     private PrivateWebSession? _privateWebSession;
     private SiteAppEntry? _siteAppEntry;
     private System.Windows.Controls.Primitives.Popup? _siteAppMenuPopup;
-    private static readonly HttpClient UpdateClient = new() { Timeout = TimeSpan.FromMinutes(5) };
+    private static readonly HttpClient UpdateClient = new(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromMinutes(5), MaxResponseContentBufferSize = 65536 };
     private const string UpdateManifestUrl = "https://updates.yamachat.eu/yamasearch/latest.json";
     private BrowserTab? _active;
     private System.Windows.Controls.Primitives.Popup? _tabActionsPopup;
@@ -50,6 +51,9 @@ public partial class MainWindow : Window
     private string _lastFindQuery = "";
     private bool _downloadUiRefreshQueued;
     private bool _historySaveQueued;
+    private readonly System.Windows.Threading.DispatcherTimer _sessionCheckpoint = new() { Interval = TimeSpan.FromSeconds(3) };
+    private bool _sessionReady;
+    private readonly WindowSession? _startupSession;
     private Point? _tabDragOrigin;
     private BrowserTab? _draggedTab;
     private System.Windows.Controls.Primitives.Popup? _tabDragPreview;
@@ -76,13 +80,13 @@ public partial class MainWindow : Window
     private readonly SemaphoreSlim _permissionPromptGate = new(1, 1);
     private static readonly object WebViewEnvironmentLock = new();
     private static Task<CoreWebView2Environment>? _normalWebViewEnvironmentTask;
-    private readonly HashSet<string> _adHosts = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> _adHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         "doubleclick.net", "googlesyndication.com", "googleadservices.com", "adservice.google.com",
         "adservice.google.cz", "googletagservices.com", "amazon-adsystem.com", "adnxs.com",
         "criteo.com", "criteo.net", "taboola.com", "outbrain.com"
     };
-    private readonly HashSet<string> _trackerHosts = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> _trackerHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         "google-analytics.com", "analytics.google.com", "googletagmanager.com", "connect.facebook.net",
         "scorecardresearch.com", "hotjar.com", "hotjar.io", "clarity.ms"
@@ -93,7 +97,7 @@ public partial class MainWindow : Window
         "collect?v=", "event.gif", "imp.gif"
     ];
 
-    public MainWindow(string? startupUrl = null, bool siteAppMode = false, string? siteAppId = null, string? manageAppId = null, bool privateWindow = false, bool startEmpty = false)
+    public MainWindow(string? startupUrl = null, bool siteAppMode = false, string? siteAppId = null, string? manageAppId = null, bool privateWindow = false, bool startEmpty = false, WindowSession? startupSession = null)
     {
         _startupUrl = startupUrl;
         _siteAppMode = siteAppMode;
@@ -101,12 +105,13 @@ public partial class MainWindow : Window
         _manageAppId = manageAppId;
         _isPrivateWindow = privateWindow;
         _startEmpty = startEmpty;
-        _restorePreviousSession = !privateWindow
+        _startupSession = startupSession;
+        _restorePreviousSession = startupSession != null && !privateWindow
             && !siteAppMode
             && !startEmpty
             && string.IsNullOrWhiteSpace(startupUrl)
             && _settings.Data.RestorePreviousSession
-            && (_settings.Data.LastSessionTabs?.Count ?? 0) > 0;
+            && startupSession.Tabs.Count > 0;
         if (_isPrivateWindow)
             _privateWebSession = new PrivateWebSession();
         _siteAppEntry = !string.IsNullOrWhiteSpace(siteAppId)
@@ -124,11 +129,21 @@ public partial class MainWindow : Window
         }
         PortalReturnButton.Visibility = PortalReturn.Available ? Visibility.Visible : Visibility.Collapsed;
         App.Accounts.StateChanged += Accounts_StateChanged;
+        _sessionCheckpoint.Tick += (_, _) =>
+        {
+            _sessionCheckpoint.Stop();
+            if (!IsActive || _isClosing) return;
+            try { SavePreviousSessionSnapshot(); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        };
+        Activated += (_, _) => QueueSessionCheckpoint();
         Loaded += (_, _) => TabWindowRegistry.Register(_windowId, this);
         Closing += (_, _) =>
         {
             _isClosing = true;
             DetachDownloadListeners();
+            _sessionCheckpoint.Stop();
             if (_historySaveQueued)
             {
                 _historySaveQueued = false;
@@ -203,19 +218,21 @@ public partial class MainWindow : Window
                 await CreateTabAsync(_startupUrl);
         }
 
+        _sessionReady = true;
+        QueueSessionCheckpoint();
         if (!string.IsNullOrWhiteSpace(_manageAppId))
         {
             var manager = new AppsWindow(_settings, _manageAppId) { Owner = this };
             manager.Show();
         }
 
-        if (!_siteAppMode)
+        if (!_siteAppMode && ReferenceEquals(Application.Current.MainWindow, this))
             _ = CheckForYamaSearchUpdateAsync();
     }
 
     private async Task RestorePreviousSessionAsync()
     {
-        var urls = (_settings.Data.LastSessionTabs ?? [])
+        var urls = _startupSession!.Tabs
             .Take(50)
             .Where(IsRestorableSessionUrl)
             .ToList();
@@ -226,10 +243,14 @@ public partial class MainWindow : Window
         }
 
         var restored = new List<BrowserTab>();
-        foreach (var url in urls)
+        for (var i = 0; i < urls.Count; i++)
         {
-            var tab = await CreateTabAsync(url);
-            if (tab is not null) restored.Add(tab);
+            var tab = await CreateTabAsync(urls[i]);
+            if (tab is not null)
+            {
+                tab.IsPinned = i < _startupSession.PinnedCount;
+                restored.Add(tab);
+            }
         }
 
         if (restored.Count == 0)
@@ -238,7 +259,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var activeIndex = Math.Clamp(_settings.Data.LastSessionActiveIndex, 0, restored.Count - 1);
+        var activeIndex = Math.Clamp(_startupSession.ActiveIndex, 0, restored.Count - 1);
         SelectTab(restored[activeIndex]);
     }
 
@@ -250,10 +271,44 @@ public partial class MainWindow : Window
             FocusAddressBoxForNewTab(_active);
     }
 
+    private void QueueSessionCheckpoint()
+    {
+        if (_sessionReady && IsActive && !_isClosing && !_isPrivateWindow && !_siteAppMode
+            && _settings.Data.RestorePreviousSession && !_sessionCheckpoint.IsEnabled)
+            _sessionCheckpoint.Start();
+    }
+
+    private static bool _shuttingDownTogether;
+
+    private static void SaveSessionBeforeShutdown()
+    {
+        var window = Application.Current.Windows.OfType<MainWindow>().FirstOrDefault(w => !w._isPrivateWindow && !w._siteAppMode);
+        window?.SavePreviousSessionSnapshot();
+    }
+
     private void SavePreviousSessionSnapshot()
     {
-        if (_isPrivateWindow || _siteAppMode || !_settings.Data.RestorePreviousSession) return;
+        if (_shuttingDownTogether || _isPrivateWindow || _siteAppMode || !_settings.Data.RestorePreviousSession) return;
+        var windows = Application.Current.Windows.OfType<MainWindow>()
+            .Where(w => !w._isPrivateWindow && !w._siteAppMode && !w._isClosing).ToList();
+        if (windows.Count == 0 && _sessionReady) windows.Add(this);
+        if (windows.Count == 0 || windows.Any(w => !w._sessionReady)) return;
+        var sessions = windows.Select(w => w.CaptureSession()).OfType<WindowSession>().ToList();
+        if (sessions.Count == 0) return;
+        var previous = _settings.Data.LastSessionWindows;
+        if (previous != null && previous.Count == sessions.Count && previous.Zip(sessions).All(pair =>
+            pair.First?.Tabs?.SequenceEqual(pair.Second.Tabs) == true && pair.First.ActiveIndex == pair.Second.ActiveIndex
+            && pair.First.PinnedCount == pair.Second.PinnedCount)) return;
+        _settings.Data.LastSessionWindows = sessions;
+        _settings.Data.LastSessionTabs = sessions[0].Tabs;
+        _settings.Data.LastSessionPinnedCount = sessions[0].PinnedCount;
+        _settings.Data.LastSessionActiveIndex = sessions[0].ActiveIndex;
+        try { _settings.Save(); }
+        catch { _settings.Data.LastSessionWindows = previous; throw; }
+    }
 
+    private WindowSession? CaptureSession()
+    {
         var restorableTabs = _tabs
             .Where(tab => !tab.IsScriptPopup)
             .Select(tab => new
@@ -264,12 +319,12 @@ public partial class MainWindow : Window
             .Where(item => IsRestorableSessionUrl(item.Url))
             .Take(50)
             .ToList();
-        if (restorableTabs.Count == 0) return;
+        if (restorableTabs.Count == 0) return null;
 
-        _settings.Data.LastSessionTabs = restorableTabs.Select(item => item.Url).ToList();
-        var activeIndex = restorableTabs.FindIndex(item => ReferenceEquals(item.Tab, _active));
-        _settings.Data.LastSessionActiveIndex = activeIndex >= 0 ? activeIndex : 0;
-        _settings.Save();
+        var urls = restorableTabs.Select(item => item.Url).ToList();
+        var pinnedCount = restorableTabs.TakeWhile(item => item.Tab.IsPinned).Count();
+        var activeIndex = Math.Max(0, restorableTabs.FindIndex(item => ReferenceEquals(item.Tab, _active)));
+        return new WindowSession(urls, activeIndex, pinnedCount);
     }
 
     private static bool IsRestorableSessionUrl(string? url)
@@ -380,12 +435,14 @@ public partial class MainWindow : Window
                 throw new InvalidDataException("Stažený instalátor je neplatný nebo neúplný.");
 
             StatusText.Text = "Spouštím instalátor aktualizace…";
+            SaveSessionBeforeShutdown();
             Process.Start(new ProcessStartInfo(target)
             {
                 UseShellExecute = true,
                 Arguments = "/CLOSEAPPLICATIONS"
             });
 
+            _shuttingDownTogether = true;
             Application.Current.Shutdown();
         }
         catch (Exception exception)
@@ -439,20 +496,33 @@ public partial class MainWindow : Window
         }
     }
 
-    private static async Task DownloadUpdateFileAsync(Uri uri, string targetPath)
+    private static Task DownloadUpdateFileAsync(Uri uri, string targetPath)
+        => DownloadUpdateFileAsync(UpdateClient, uri, targetPath);
+
+    internal static async Task DownloadUpdateFileAsync(HttpClient client, Uri uri, string targetPath)
     {
-        var partialPath = targetPath + ".partial";
-        if (File.Exists(partialPath)) File.Delete(partialPath);
-
-        using var response = await UpdateClient.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead);
-        response.EnsureSuccessStatusCode();
-
-        await using (var source = await response.Content.ReadAsStreamAsync())
-        await using (var destination = new FileStream(partialPath, FileMode.Create, FileAccess.Write, FileShare.None))
-            await source.CopyToAsync(destination);
-
-        if (File.Exists(targetPath)) File.Delete(targetPath);
-        File.Move(partialPath, targetPath);
+        var partialPath = targetPath + "." + Guid.NewGuid().ToString("N") + ".partial";
+        using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+        var checksums = await client.GetStringAsync(new Uri(new Uri(UpdateManifestUrl), "SHA256SUMS.txt"), timeout.Token);
+        var name = Path.GetFileName(targetPath);
+        var expected = Regex.Match(checksums, @"(?m)^([0-9a-fA-F]{64})[ \t]+" + Regex.Escape(name) + @"\r?$");
+        if (!expected.Success) throw new InvalidDataException("Chybí kontrolní součet aktualizace.");
+        try
+        {
+            using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+            response.EnsureSuccessStatusCode();
+            await using (var source = await response.Content.ReadAsStreamAsync(timeout.Token))
+            await using (var destination = new FileStream(partialPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
+            {
+                await source.CopyToAsync(destination, timeout.Token);
+                destination.Position = 0;
+                var hash = await System.Security.Cryptography.SHA256.HashDataAsync(destination, timeout.Token);
+                if (destination.Length < 100_000 || !Convert.ToHexString(hash).Equals(expected.Groups[1].Value, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Kontrolní součet aktualizace nesouhlasí.");
+            }
+            File.Move(partialPath, targetPath, overwrite: true);
+        }
+        finally { File.Delete(partialPath); }
     }
 
     private async Task<BrowserTab?> CreateTabAsync(string? address = null, bool deferNavigationToNewWindow = false, bool isScriptPopup = false)
@@ -678,6 +748,8 @@ public partial class MainWindow : Window
                 var owner = tab.Owner;
                 if (owner is null || owner._isClosing) return;
                 tab.IsPlayingAudio = core.IsDocumentPlayingAudio;
+                SetTabMemoryTarget(tab, tab.IsPlayingAudio || owner._active == tab
+                    ? CoreWebView2MemoryUsageTargetLevel.Normal : CoreWebView2MemoryUsageTargetLevel.Low);
                 owner.RenderTabs();
             });
         };
@@ -712,6 +784,7 @@ public partial class MainWindow : Window
             var owner = tab.Owner;
             if (e.IsNewDocument) tab.PermissionActivities.Clear();
             owner?.UpdateTabTitle(tab);
+            owner?.QueueSessionCheckpoint();
             if (owner is not null)
                 _ = owner.SyncPermissionActivitiesFromProfileAsync(tab);
             if (owner?._active == tab)
@@ -1122,7 +1195,7 @@ public partial class MainWindow : Window
 
         var pageHost = GetPageHost(tab);
         var youtubePage = IsYouTubeHost(pageHost);
-        var relevantYoutubeRequest = youtubePage && IsYouTubeDiagnosticRequest(uri);
+        var relevantYoutubeRequest = !_isPrivateWindow && youtubePage && IsYouTubeDiagnosticRequest(uri);
 
         if (_settings.Data.BlockMode == BlockMode.Off)
         {
@@ -1174,7 +1247,7 @@ public partial class MainWindow : Window
             "Blocked by YamaBlock",
             "Cache-Control: no-store");
 
-        YamaBlockDiagnostics.Add("BLOKOVÁNO", $"Síť / {reason}", ShortRequest(uri));
+        if (!_isPrivateWindow) YamaBlockDiagnostics.Add("BLOKOVÁNO", $"Síť / {reason}", ShortRequest(uri));
         tab.BlockedCount++;
         if (_active == tab)
             BlockedText.Text = $"YamaBlock · {tab.BlockedCount} blokováno";
@@ -1197,15 +1270,20 @@ public partial class MainWindow : Window
 
     private static string ShortRequest(Uri uri)
     {
-        var path = uri.AbsolutePath;
-        if (path.Length > 110) path = path[..107] + "…";
-        return uri.Host + path;
+        return uri.Host;
     }
 
-    private static bool HostMatchesAny(string host, IEnumerable<string> rules)
-        => rules.Any(rule =>
-            host.Equals(rule, StringComparison.OrdinalIgnoreCase)
-            || host.EndsWith("." + rule, StringComparison.OrdinalIgnoreCase));
+    internal static bool HostMatchesAny(string host, HashSet<string> rules)
+    {
+        if (rules.Contains(host)) return true;
+        foreach (var rule in rules)
+        {
+            var boundary = host.Length - rule.Length - 1;
+            if (boundary >= 0 && host[boundary] == '.' && host.EndsWith(rule, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
 
     private string GetPageHost(BrowserTab tab)
     {
@@ -1313,7 +1391,7 @@ public partial class MainWindow : Window
 
           const active = () => !!config.enabled && !isWhitelisted();
           const youtubeActive = () =>
-            active() && !!config.youtube && location.hostname.endsWith('youtube.com');
+            active() && !!config.youtube && (location.hostname === 'youtube.com' || location.hostname.endsWith('.youtube.com'));
 
           const postLog = (status, category, detail) => {
             try {
@@ -1329,7 +1407,7 @@ public partial class MainWindow : Window
           const compactUrl = (raw) => {
             try {
               const u = new URL(raw, location.href);
-              return u.host + u.pathname;
+              return u.host;
             } catch {
               return String(raw || '').slice(0, 180);
             }
@@ -1369,7 +1447,7 @@ public partial class MainWindow : Window
           const isPlayerApi = (raw) => {
             try {
               const u = new URL(raw, location.href);
-              if (!u.hostname.endsWith('youtube.com')) return false;
+              if (u.hostname !== 'youtube.com' && !u.hostname.endsWith('.youtube.com')) return false;
               return u.pathname.includes('/youtubei/v1/player')
                 || /\/player$/.test(u.pathname)
                 || u.pathname.includes('/get_watch');
@@ -1592,11 +1670,34 @@ public partial class MainWindow : Window
         // Selecting the tab is the acknowledgement. Keep any count supplied by
         // the page in its title, but remove YamaSearch's unread marker.
         tab.HasWebNotification = false;
-        _active = tab; BrowserHost.Children.Clear(); BrowserHost.Children.Add(tab.View);
+        var previous = _active;
+        _active = tab;
+        if (BrowserHost.Children.Count != 1 || !ReferenceEquals(BrowserHost.Children[0], tab.View))
+        {
+            BrowserHost.Children.Clear();
+            BrowserHost.Children.Add(tab.View);
+        }
+        if (previous != tab)
+        {
+            if (previous?.Owner == this && !previous.IsPlayingAudio)
+                SetTabMemoryTarget(previous, CoreWebView2MemoryUsageTargetLevel.Low);
+            SetTabMemoryTarget(tab, CoreWebView2MemoryUsageTargetLevel.Normal);
+        }
         SetAddressText(tab.IsYamaNewTab ? "" : tab.View.CoreWebView2?.Source ?? "");
         UpdateSiteInformationButton(tab);
         _ = SyncPermissionActivitiesFromProfileAsync(tab);
         RenderTabs(); UpdateNavigationControls(); UpdateZoomPopup(); BlockedText.Text = $"YamaBlock · {tab.BlockedCount} blokováno";
+    }
+
+    private static void SetTabMemoryTarget(BrowserTab tab, CoreWebView2MemoryUsageTargetLevel target)
+    {
+        try
+        {
+            if (tab.View.CoreWebView2 is { } core) core.MemoryUsageTargetLevel = target;
+        }
+        catch (NotImplementedException) { } // Older installed runtime.
+        catch (InvalidOperationException) { } // Controller is closing.
+        catch (System.Runtime.InteropServices.COMException) { }
     }
 
     private void UpdateSiteInformationButton(BrowserTab tab)
@@ -1690,6 +1791,7 @@ public partial class MainWindow : Window
     }
     private void RenderTabs()
     {
+        QueueSessionCheckpoint();
         TabsList.Items.Clear();
         var usableWidth = Math.Max(0, TabsScroller.ActualWidth - 42);
         var compact = _tabs.Count > 0 && usableWidth > 0 && _tabs.Count * 190 > usableWidth;
@@ -1742,7 +1844,7 @@ public partial class MainWindow : Window
             {
                 header.Children.Add(new TextBlock
                 {
-                    Text = tab.Title,
+                    Text = tab.IsPinned ? "📌 " + tab.Title : tab.Title,
                     Width = titleWidth,
                     TextTrimming = TextTrimming.CharacterEllipsis,
                     VerticalAlignment = VerticalAlignment.Center
@@ -1883,7 +1985,8 @@ public partial class MainWindow : Window
             return;
 
         _suppressTabClick = true;
-        source.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(source.Opacity, .55, TimeSpan.FromMilliseconds(80)));
+        if (SystemParameters.ClientAreaAnimation)
+            source.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(source.Opacity, .55, TimeSpan.FromMilliseconds(80)));
         ShowTabDragPreview(tab, GetSystemCursorPosition());
         GiveFeedbackEventHandler movePreview = (_, _) =>
             MoveTabDragPreview(GetSystemCursorPosition());
@@ -1977,7 +2080,7 @@ public partial class MainWindow : Window
         _tabs.RemoveAt(sourceIndex);
         if (sourceIndex < insertionIndex)
             insertionIndex--;
-        _tabs.Insert(Math.Clamp(insertionIndex, 0, _tabs.Count), tab);
+        InsertWithinPinGroup(tab, insertionIndex);
         RenderTabs();
     }
 
@@ -2121,8 +2224,15 @@ public partial class MainWindow : Window
 
         _tabs.RemoveAt(sourceIndex);
         if (sourceIndex < targetIndex) targetIndex--;
-        _tabs.Insert(insertAfter ? targetIndex + 1 : targetIndex, dragged);
+        InsertWithinPinGroup(dragged, insertAfter ? targetIndex + 1 : targetIndex);
         RenderTabs();
+    }
+
+    private void InsertWithinPinGroup(BrowserTab tab, int targetIndex)
+    {
+        var boundary = _tabs.TakeWhile(existing => existing.IsPinned).Count();
+        var position = tab.IsPinned ? Math.Clamp(targetIndex, 0, boundary) : Math.Clamp(targetIndex, boundary, _tabs.Count);
+        _tabs.Insert(position, tab);
     }
 
     private async Task<bool> ReceiveDroppedTabAsync(TabDragPayload payload, int insertionIndex)
@@ -2196,7 +2306,7 @@ public partial class MainWindow : Window
             source.ReconcilePrivateSessionForLocalTabs();
 
             insertionIndex = Math.Clamp(insertionIndex, 0, _tabs.Count);
-            _tabs.Insert(insertionIndex, tab);
+            InsertWithinPinGroup(tab, insertionIndex);
             tab.Owner = this;
             SelectTab(tab);
 
@@ -2309,6 +2419,16 @@ public partial class MainWindow : Window
             panel.Children.Add(actionButton);
         }
         AddAction("✕  Zavřít kartu", () => CloseTab(tab));
+        AddAction(tab.IsPinned ? "Odepnout kartu" : "Připnout kartu", () =>
+        {
+            if (!_tabs.Remove(tab)) return;
+            tab.IsPinned = !tab.IsPinned;
+            InsertWithinPinGroup(tab, tab.IsPinned ? _tabs.Count : 0);
+            RenderTabs();
+        }, !_siteAppMode && !tab.IsScriptPopup);
+        var duplicateUrl = tab.IsYamaNewTab ? "yamasearch://newtab" : tab.View.Source?.AbsoluteUri;
+        AddAction("Duplikovat kartu", () => _ = CreateTabAsync(duplicateUrl), !_siteAppMode && IsRestorableSessionUrl(duplicateUrl));
+        AddAction("Obnovit zavřenou kartu", ReopenClosedTab, _recentlyClosed.Count > 0);
         panel.Children.Add(new Border { Height = 1, Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#31537D")), Margin = new Thickness(7, 5, 7, 5) });
         AddAction("Zavřít ostatní karty", () => CloseOtherTabs(tab), _tabs.Count > 1);
         AddAction("Zavřít karty vpravo", () => CloseTabsToRight(tab), _tabs.IndexOf(tab) < _tabs.Count - 1);
@@ -2492,6 +2612,8 @@ public partial class MainWindow : Window
 
     private void CloseTab(BrowserTab tab)
     {
+        if (!_tabs.Contains(tab)) return;
+        RememberClosedTab(tab);
         if (_tabs.Count == 1)
         {
             _ = NavigateAsync(tab, _settings.Data.HomePage);
@@ -2515,14 +2637,29 @@ public partial class MainWindow : Window
     }
     private void CloseOtherTabs(BrowserTab keep)
     {
-        foreach (var tab in _tabs.Where(tab => tab != keep).ToList()) { _tabs.Remove(tab); DisposeBrowserTab(tab); }
+        foreach (var tab in _tabs.Where(tab => tab != keep && !tab.IsPinned).ToList()) { RememberClosedTab(tab); _tabs.Remove(tab); DisposeBrowserTab(tab); }
         SelectTab(keep);
     }
     private void CloseTabsToRight(BrowserTab keep)
     {
         var index = _tabs.IndexOf(keep);
-        foreach (var tab in _tabs.Skip(index + 1).ToList()) { _tabs.Remove(tab); DisposeBrowserTab(tab); }
+        foreach (var tab in _tabs.Skip(index + 1).Where(tab => !tab.IsPinned).ToList()) { RememberClosedTab(tab); _tabs.Remove(tab); DisposeBrowserTab(tab); }
         SelectTab(keep);
+    }
+    private void ReopenClosedTab()
+    {
+        if (_recentlyClosed.First is not { } closed) return;
+        _recentlyClosed.RemoveFirst();
+        _ = CreateTabAsync(closed.Value);
+    }
+
+    private void RememberClosedTab(BrowserTab tab)
+    {
+        if (_siteAppMode || tab.IsScriptPopup || tab.IsYamaNewTab) return;
+        var url = tab.View.Source?.AbsoluteUri;
+        if (url is null || !IsRestorableSessionUrl(url)) return;
+        _recentlyClosed.AddFirst(url);
+        if (_recentlyClosed.Count > 20) _recentlyClosed.RemoveLast();
     }
     private void NewTab_Click(object sender, RoutedEventArgs e) => _ = CreateTabAsync();
     private void Back_Click(object sender, RoutedEventArgs e) { if (_active?.View.CoreWebView2.CanGoBack == true) _active.View.CoreWebView2.GoBack(); }
@@ -3913,6 +4050,7 @@ public partial class MainWindow : Window
 
     private void RestartApplication()
     {
+        SaveSessionBeforeShutdown();
         var current = _active?.View.CoreWebView2?.Source;
         if (_siteAppMode && !string.IsNullOrWhiteSpace(_siteAppId))
             StartYamaSearchProcess($"--app-id={_siteAppId}");
@@ -3923,6 +4061,7 @@ public partial class MainWindow : Window
         else
             StartYamaSearchProcess();
 
+        _shuttingDownTogether = true;
         Application.Current.Shutdown();
     }
 
@@ -4293,6 +4432,8 @@ public partial class MainWindow : Window
 
             if (string.Equals(action, "yamaBlockLog", StringComparison.Ordinal))
             {
+                if (_isPrivateWindow || !Uri.TryCreate(e.Source, UriKind.Absolute, out var origin)
+                    || !IsYouTubeHost(origin.Host) || json.Length > 2048) return;
                 var status = root.TryGetProperty("status", out var statusElement)
                     ? statusElement.GetString() ?? "INFO"
                     : "INFO";
@@ -4321,7 +4462,7 @@ public partial class MainWindow : Window
                 return;
             }
 
-            if (!tab.IsYamaNewTab) return;
+            if (!tab.IsYamaNewTab || !string.Equals(e.Source, "about:blank", StringComparison.OrdinalIgnoreCase)) return;
 
             if (string.Equals(action, "reorderFavorites", StringComparison.Ordinal)
                 && root.TryGetProperty("urls", out var urlsElement)
@@ -5286,6 +5427,24 @@ public partial class MainWindow : Window
         }
     }
 
+    internal static void FitDialogToOwnerMonitor(Window dialog)
+    {
+        var owner = dialog.Owner;
+        if (owner == null) return;
+        var handle = new System.Windows.Interop.WindowInteropHelper(owner).Handle;
+        var monitor = MonitorFromWindow(handle, 2);
+        var info = new MonitorInfo { CbSize = Marshal.SizeOf<MonitorInfo>() };
+        if (monitor == IntPtr.Zero || !GetMonitorInfo(monitor, ref info)) return;
+        var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(owner);
+        var area = info.WorkArea;
+        var width = (area.Right - area.Left) / dpi.DpiScaleX;
+        var height = (area.Bottom - area.Top) / dpi.DpiScaleY;
+        dialog.MinWidth = Math.Min(dialog.MinWidth, width);
+        dialog.MinHeight = Math.Min(dialog.MinHeight, height);
+        dialog.Width = Math.Min(dialog.Width, width);
+        dialog.Height = Math.Min(dialog.Height, height);
+    }
+
     private void ApplyMonitorBounds(bool useWorkingArea, bool forceTopmost = false)
     {
         var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
@@ -5344,6 +5503,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (e.Key == Key.T && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift)
+            && _recentlyClosed.Count > 0)
+        {
+            ReopenClosedTab();
+            e.Handled = true;
+            return;
+        }
         if (Keyboard.Modifiers != ModifierKeys.Control) return;
 
         if (e.Key == Key.T)
@@ -5894,6 +6060,7 @@ public sealed class BrowserTab
     public int? NotificationCount { get; set; }
     public bool HasObservedNotificationTitleState { get; set; }
     public bool IsScriptPopup { get; set; }
+    public bool IsPinned { get; set; }
     internal DateTimeOffset LastProcessRecoveryAt { get; set; } = DateTimeOffset.MinValue;
 }
 public sealed record TabDragPayload(MainWindow Source, BrowserTab Tab)
@@ -5955,7 +6122,8 @@ public sealed class SiteAppEntry
     public bool StartOnLogin { get; set; }
 }
 
-public sealed class AppData { public string Theme { get; set; } = "dark"; public string HomePage { get; set; } = "yamasearch://newtab"; public string SearchEngine { get; set; } = "DuckDuckGo"; public string CustomSearchEndpoint { get; set; } = ""; public bool OnboardingCompleted { get; set; } = false; public bool FavoritesBarVisible { get; set; } = false; public bool HardwareAccelerationEnabled { get; set; } = true; public bool RestorePreviousSession { get; set; } = false; public List<string> LastSessionTabs { get; set; } = []; public int LastSessionActiveIndex { get; set; } = 0; public BlockMode BlockMode { get; set; } = BlockMode.Standard; public bool EnableYouTubeAdBlock { get; set; } = true; public bool EnableCosmeticBlocking { get; set; } = true; public bool EnableTrackerBlocking { get; set; } = true; public SecurityLevel SecurityLevel { get; set; } = SecurityLevel.Recommended; public bool EnableSmartScreen { get; set; } = true; public bool OfferPasswordSave { get; set; } = true; public bool EnableGeneralAutofill { get; set; } = true; public bool BlockNewNotificationRequests { get; set; } = false; public bool EnableNativeNotifications { get; set; } = true; public bool EnableNotificationSound { get; set; } = true; public bool EnableTabNotificationIndicators { get; set; } = true; public string PreferredAccountProvider { get; set; } = ""; public List<string> Whitelist { get; set; } = []; public List<string> Bookmarks { get; set; } = []; public List<HistoryEntry> History { get; set; } = []; public List<DownloadEntry> Downloads { get; set; } = []; public List<SiteAppEntry> InstalledApps { get; set; } = []; }
+public sealed record WindowSession(List<string> Tabs, int ActiveIndex, int PinnedCount);
+public sealed class AppData { public string Theme { get; set; } = "dark"; public string HomePage { get; set; } = "yamasearch://newtab"; public string SearchEngine { get; set; } = "DuckDuckGo"; public string CustomSearchEndpoint { get; set; } = ""; public bool OnboardingCompleted { get; set; } = false; public bool FavoritesBarVisible { get; set; } = false; public bool HardwareAccelerationEnabled { get; set; } = true; public bool RestorePreviousSession { get; set; } = false; public List<string> LastSessionTabs { get; set; } = []; public List<WindowSession>? LastSessionWindows { get; set; } = []; public int LastSessionPinnedCount { get; set; } public int LastSessionActiveIndex { get; set; } = 0; public BlockMode BlockMode { get; set; } = BlockMode.Standard; public bool EnableYouTubeAdBlock { get; set; } = true; public bool EnableCosmeticBlocking { get; set; } = true; public bool EnableTrackerBlocking { get; set; } = true; public SecurityLevel SecurityLevel { get; set; } = SecurityLevel.Recommended; public bool EnableSmartScreen { get; set; } = true; public bool OfferPasswordSave { get; set; } = true; public bool EnableGeneralAutofill { get; set; } = true; public bool BlockNewNotificationRequests { get; set; } = false; public bool EnableNativeNotifications { get; set; } = true; public bool EnableNotificationSound { get; set; } = true; public bool EnableTabNotificationIndicators { get; set; } = true; public string PreferredAccountProvider { get; set; } = ""; public List<string> Whitelist { get; set; } = []; public List<string> Bookmarks { get; set; } = []; public List<HistoryEntry> History { get; set; } = []; public List<DownloadEntry> Downloads { get; set; } = []; public List<SiteAppEntry> InstalledApps { get; set; } = []; }
 public sealed class HistoryEntry { public string Url { get; set; } = ""; public string Title { get; set; } = ""; public string FaviconUrl { get; set; } = ""; public DateTimeOffset VisitedAt { get; set; } }
 public sealed class DownloadEntry
 {
@@ -5973,14 +6141,23 @@ public sealed class SettingsStore
 {
     private static readonly object Sync = new();
     private static AppData? SharedData;
-    private readonly string _path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YamaSearch", "settings.json");
+    private static bool preserveBackup;
+    private readonly string _path;
     private string BackupPath => _path + ".bak";
     public AppData Data { get; }
-    public SettingsStore()
+    public SettingsStore() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YamaSearch", "settings.json")) { }
+
+    internal SettingsStore(string path)
     {
+        _path = path;
         lock (Sync)
         {
-            SharedData ??= TryLoad(_path) ?? TryLoad(BackupPath) ?? new AppData();
+            if (SharedData is null)
+            {
+                SharedData = TryLoad(_path);
+                preserveBackup = SharedData is null && File.Exists(BackupPath);
+                SharedData ??= TryLoad(BackupPath) ?? new AppData();
+            }
             Data = SharedData;
         }
     }
@@ -5991,13 +6168,21 @@ public sealed class SettingsStore
         {
             var directory = Path.GetDirectoryName(_path)!;
             Directory.CreateDirectory(directory);
-            var temporary = _path + ".tmp";
-            File.WriteAllText(temporary, JsonSerializer.Serialize(Data, new JsonSerializerOptions { WriteIndented = true }));
-
-            if (File.Exists(_path))
-                File.Replace(temporary, _path, BackupPath, ignoreMetadataErrors: true);
-            else
-                File.Move(temporary, _path);
+            var temporary = Path.Combine(directory, Path.GetRandomFileName());
+            try
+            {
+                using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    JsonSerializer.Serialize(output, Data);
+                if (File.Exists(_path))
+                    File.Replace(temporary, _path, preserveBackup ? null : BackupPath, ignoreMetadataErrors: true);
+                else
+                    File.Move(temporary, _path);
+                preserveBackup = false;
+            }
+            finally
+            {
+                try { File.Delete(temporary); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
         }
     }
 
