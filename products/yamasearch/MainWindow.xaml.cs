@@ -4719,7 +4719,7 @@ public partial class MainWindow : Window
             foreach (var tab in _tabs.Where(x => x.View.CoreWebView2 != null))
             {
                 tab.View.CoreWebView2.Settings.IsReputationCheckingRequired = _settings.Data.EnableSmartScreen;
-                tab.View.CoreWebView2.Settings.IsPasswordAutosaveEnabled = _settings.Data.OfferPasswordSave;
+                tab.View.CoreWebView2.Settings.IsPasswordAutosaveEnabled = !_isPrivateWindow && _settings.Data.OfferPasswordSave;
             }
             UpdateShieldButton();
             UpdateBlockButton();

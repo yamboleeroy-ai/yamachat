@@ -2,6 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const source = fs.readFileSync('products/yamasearch/MainWindow.xaml.cs', 'utf8');
+for (const assignment of source.matchAll(/\.IsPasswordAutosaveEnabled\s*=\s*([^;]+);/g)) {
+  assert.match(assignment[1], /!_isPrivateWindow &&/, 'changing settings must keep password saving disabled in private windows');
+}
 const start = source.indexOf('public sealed class SettingsStore');
 assert.ok(start >= 0, 'SettingsStore must exist');
 const store = source.slice(start);
