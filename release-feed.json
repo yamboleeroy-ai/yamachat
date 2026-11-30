@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamasearch:windows:0.3.36",
+      "app": "yamasearch",
+      "kind": "update",
+      "version": "0.3.36",
+      "title": "YamaSearch 0.3.36",
+      "summary": "V anonymním okně zůstane ukládání hesel vypnuté i po změně nastavení YamaShield. Obnova více oken a připnutých karet, průběžné ukládání relace, znovuotevření zavřené karty přes Ctrl+Shift+T a úspornější práce s neaktivními kartami. Vylepšená obnova profilu ze zálohy a kontrola staženého instalátoru před spuštěním.",
+      "details": "V anonymním okně zůstane ukládání hesel vypnuté i po změně nastavení YamaShield. Obnova více oken a připnutých karet, průběžné ukládání relace, znovuotevření zavřené karty přes Ctrl+Shift+T a úspornější práce s neaktivními kartami. Vylepšená obnova profilu ze zálohy a kontrola staženého instalátoru před spuštěním.",
+      "releasedAt": "2026-11-30T02:23:31.387Z",
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
       "id": "yamasearch:windows:0.3.35",
       "app": "yamasearch",
       "kind": "update",
