@@ -43,7 +43,7 @@ alter table public.yama_projects enable row level security;
 alter table public.yama_project_access enable row level security;
 alter table public.yama_project_access_audit enable row level security;
 alter table public.yama_identity_links enable row level security;
-revoke all on table public.yama_projects, public.yama_project_access, public.yama_project_access_audit, public.yama_identity_links from public, anon, authenticated;
+revoke all on table public.yama_projects, public.yama_project_access, public.yama_project_access_audit, public.yama_identity_links from public, anon, authenticated, service_role;
 grant select on public.yama_projects, public.yama_identity_links to service_role;
 grant select,insert,update on public.yama_project_access to service_role;
 grant select,insert on public.yama_project_access_audit to service_role;
