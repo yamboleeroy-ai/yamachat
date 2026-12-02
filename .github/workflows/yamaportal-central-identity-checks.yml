@@ -27,3 +27,34 @@ jobs:
           node tests/admin-ui.cjs
           node tests/platform-roles.cjs
           node --test tests/yamaportal-project-registry-api.test.cjs
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: registry_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: local_ci_only
+      PGDATABASE: registry_ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and test real PostgreSQL roles
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/yamaportal-registry-auth.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamachat-owner-check.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase1.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase2.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase1.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase2.sql
