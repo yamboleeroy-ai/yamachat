@@ -15,11 +15,12 @@ begin
   if has_function_privilege('anon','public.yamasearch_issue_portal_link(uuid)','EXECUTE') or
      has_function_privilege('anon','public.yama_link_search_identity(text)','EXECUTE') or
      has_function_privilege('anon','public.yama_my_project_links()','EXECUTE') or
+     has_function_privilege('anon','public.yama_owner_project_links(uuid)','EXECUTE') or
      has_table_privilege('authenticated','vault.decrypted_secrets','SELECT') then
     raise exception 'Unexpected public secret or proof privilege';
   end if;
   claims := jsonb_build_object('role','authenticated','sub',legacy,'session_id',legacy_session,'amr',jsonb_build_array(jsonb_build_object('method','oauth','timestamp',extract(epoch from now())::bigint)));
-  central_claims := claims||jsonb_build_object('sub',central,'session_id',central_session);
+  central_claims := claims||jsonb_build_object('sub',central,'session_id',central_session,'aal','aal2');
   perform set_config('request.jwt.claims',claims::text,true);
   proof := public.yamasearch_issue_portal_link(central::uuid)->>'proof';
   second_proof := public.yamasearch_issue_portal_link(central::uuid)->>'proof';
@@ -44,6 +45,7 @@ begin
   result:=public.yama_link_search_identity(proof);
   if result->>'linked' is distinct from 'true' then raise exception 'Valid proof rejected'; end if;
   if jsonb_array_length(public.yama_my_project_links())<>1 then raise exception 'Link status missing'; end if;
+  if jsonb_array_length(public.yama_owner_project_links(central::uuid))<>1 then raise exception 'Owner link status missing'; end if;
   begin
     perform public.yama_link_search_identity(proof);
     raise exception 'Replay accepted';
@@ -57,6 +59,11 @@ begin
   exception when unique_violation then null;
   end;
   if jsonb_array_length(public.yama_my_project_links())<>0 then raise exception 'Other account link exposed'; end if;
+  begin
+    perform public.yama_owner_project_links(central::uuid);
+    raise exception 'Nonowner registry access accepted';
+  exception when insufficient_privilege then null;
+  end;
   perform set_config('request.jwt.claims',(central_claims||jsonb_build_object('session_id','99999999-9999-4999-8999-999999999999'))::text,true);
   begin
     perform public.yama_my_project_links();
