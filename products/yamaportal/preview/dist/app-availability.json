@@ -144,6 +144,17 @@
       "verifiedAt": "2026-12-03",
       "bytes": 52672230,
       "sha256": "329bfb93b83c69d7bc08b3b5073d9ef51d7628f6a799441a481b25ea4e53145c"
+    },
+    {
+      "id": "translate-installer",
+      "url": "https://updates.yamachat.eu/yamatranslate/YamaTranslate-Setup-0.24.1-x64.exe",
+      "status": 200,
+      "type": "application/vnd.microsoft.portable-executable",
+      "available": true,
+      "version": "0.24.1",
+      "verifiedAt": "2026-12-03",
+      "bytes": 40015512,
+      "sha256": "79ebbd7928f0951fd62b600839684bb3e91b526c4bd43d3328eda65bd0c1929c"
     }
   ]
 }

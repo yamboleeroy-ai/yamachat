@@ -58,7 +58,7 @@ test('production Pages deployment is limited to verified release feed and explic
 
 test('Yamaportal is listed with working web, PWA and current download routes',()=>{
   assert.match(app,/id:'yamaportal',name:'Yamaportal',icon:'yamaportal\.png'/);
-  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert','write','yamahost-launcher','azeroth-kingdoms'\]\)/);
+  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert','write','yamatranslate','yamahost-launcher','azeroth-kingdoms'\]\)/);
   assert.match(app,/id==='yamaportal'\?'<button class="primary" data-detail="yamaportal"/);
   assert.match(links,/Otevřít web \/ PWA/);
   assert.match(links,/data-portal-route="stazeni"/);
