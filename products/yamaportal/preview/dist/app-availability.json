@@ -133,6 +133,17 @@
       "available": true,
       "verifiedAt": "2026-11-01T14:24:50.933Z",
       "bytes": 196309744
+    },
+    {
+      "id": "write-installer",
+      "url": "https://updates.yamachat.eu/yamawrite/YamaWrite-Setup-0.9.2-x64.exe",
+      "status": 200,
+      "type": "application/octet-stream",
+      "available": true,
+      "version": "0.9.2",
+      "verifiedAt": "2026-12-03",
+      "bytes": 52672230,
+      "sha256": "329bfb93b83c69d7bc08b3b5073d9ef51d7628f6a799441a481b25ea4e53145c"
     }
   ]
 }
