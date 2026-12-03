@@ -1,5 +1,19 @@
 using YamaSearch;
 
+if (args.Contains("--default-mode-test"))
+{
+    if (!AccountModeStore.ChooseDefault(false, true) ||
+        AccountModeStore.ChooseDefault(true, true) ||
+        AccountModeStore.ChooseDefault(false, false) ||
+        AccountModeStore.ChooseDefault(true, false))
+    {
+        Console.Error.WriteLine("Account mode selection failed.");
+        return 1;
+    }
+    Console.WriteLine("PASS: new installations prefer Portal; existing legacy credentials and unavailable Portal keep legacy.");
+    return 0;
+}
+
 // Exercise the dedicated YamaSearch Supabase project regardless of the
 // interactive account-mode preference stored for the current Windows user.
 var accounts = new AccountService(usePortalAccount: false);
