@@ -11,11 +11,20 @@ internal static class AccountModeStore
     {
         try
         {
+            // Honor every explicit choice and keep a pre-existing legacy session.
             if (File.Exists(FilePath))
                 return JsonSerializer.Deserialize<bool>(File.ReadAllText(FilePath));
+            var legacy = AccountBackendConfig.Load();
+            var hasLegacyState = AccountProfileCache.Read(false) is not null ||
+                (legacy.IsConfigured && !string.IsNullOrWhiteSpace(WindowsCredentialStore.Read(AccountService.CredentialTargetFor(legacy))));
+            return ChooseDefault(hasLegacyState, AccountBackendConfig.LoadPortal().IsConfigured);
         }
-        catch { }
-        return Environment.GetEnvironmentVariable("YAMAPORTAL_ACCOUNT") == "central";
+        catch { return false; } // Never silently switch a damaged or unreadable older profile.
+    }
+
+    internal static bool ChooseDefault(bool hasLegacyState, bool portalConfigured)
+    {
+        return !hasLegacyState && portalConfigured;
     }
     internal static void Write(bool portal)
     {

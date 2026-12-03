@@ -1,0 +1,10 @@
+{
+  "kind": "update",
+  "title": "Yamaportal 0.2.6",
+  "summary": "Centrální správa projektů a účtů, zabezpečený Owner přístup a propojení původního účtu YamaSearch.",
+  "details": "Vlastník získává centrální registr projektů, plánované přístupy a role uživatelů s historií změn. Nová správa vyžaduje ověřený druhý faktor a platnou relaci. Původní účet YamaSearch lze připojit po ověření obou identit jednorázovým kódem; jeho data se nemažou ani automaticky neslučují. Vynucování projektových pravidel zůstává ve stínovém režimu, dokud jednotlivé aplikace nemají ověřené serverové napojení.",
+  "platforms": [
+    "Web / PWA",
+    "Windows"
+  ]
+}

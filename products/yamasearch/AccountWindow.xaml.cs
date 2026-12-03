@@ -78,6 +78,15 @@ public partial class AccountWindow : Window
         RetryButton.Visibility = snapshot.State is AccountConnectionState.Offline or AccountConnectionState.Error
             ? Visibility.Visible
             : Visibility.Collapsed;
+        var linkAvailable = snapshot.IsSignedIn && !_accounts.UsesPortalAccount;
+        PortalLinkPanel.Visibility = linkAvailable ? Visibility.Visible : Visibility.Collapsed;
+        if (!linkAvailable)
+        {
+            PortalLinkId.Clear();
+            PortalLinkProof.Clear();
+            PortalLinkProof.Visibility = Visibility.Collapsed;
+            PortalLinkStatus.Text = "";
+        }
         SignInCard.Visibility = snapshot.IsSignedIn ? Visibility.Collapsed : Visibility.Visible;
         LinkedAccountsCard.Visibility = snapshot.IsSignedIn ? Visibility.Visible : Visibility.Collapsed;
         SignedInActionsCard.Visibility = snapshot.IsSignedIn ? Visibility.Visible : Visibility.Collapsed;
@@ -207,6 +216,37 @@ public partial class AccountWindow : Window
         var portal = AccountSystemSelector.SelectedIndex == 0;
         PortalPasswordBox.Clear();
         await RunAccountActionAsync(token => _accounts.SwitchAccountSystemAsync(portal, token));
+    }
+
+    private async void PortalLinkIssue_Click(object sender, RoutedEventArgs e)
+    {
+        PortalLinkProof.Clear();
+        PortalLinkProof.Visibility = Visibility.Collapsed;
+        if (_privateWindow || _accounts.UsesPortalAccount || !Guid.TryParse(PortalLinkId.Text.Trim(), out var id) || id == Guid.Empty)
+        {
+            PortalLinkStatus.Text = "Zadej platné ID svého společného účtu Yamaportal.";
+            return;
+        }
+        if (MessageBox.Show("Potvrzuješ propojení svého původního účtu YamaSearch s tímto společným účtem? Data se nesmažou ani automaticky nesloučí.", "YamaSearch", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        PortalLinkIssueButton.IsEnabled = false;
+        AccountSystemSelector.IsEnabled = false;
+        try
+        {
+            var proof = await _accounts.IssuePortalLinkProofAsync(id, _lifetime.Token);
+            if (_accounts.UsesPortalAccount || !_accounts.Snapshot.IsSignedIn) return;
+            PortalLinkProof.Text = proof;
+            PortalLinkProof.Visibility = Visibility.Visible;
+            PortalLinkProof.SelectAll();
+            PortalLinkProof.Focus();
+            PortalLinkStatus.Text = "Zkopíruj kód do Yamaportalu. Je platný 5 minut a lze jej použít pouze jednou.";
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception error) { PortalLinkStatus.Text = error.Message; }
+        finally
+        {
+            PortalLinkIssueButton.IsEnabled = true;
+            AccountSystemSelector.IsEnabled = true;
+        }
     }
 
     private async void PortalPasswordSignIn_Click(object sender, RoutedEventArgs e)

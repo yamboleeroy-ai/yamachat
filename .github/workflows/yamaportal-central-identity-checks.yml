@@ -1,0 +1,83 @@
+name: YamaPortal central identity checks
+on:
+  push:
+    branches:
+      - feature/yamaportal-central-identity-phase1
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/yamaportal-project-registry-phase*.sql'
+      - 'supabase/functions/yamaportal-project-registry/**'
+      - 'products/yamaportal/preview/dist/admin-ui.js'
+      - 'tests/yamaportal-project-registry*'
+      - 'tests/yamaportal-search-identity-link.sql'
+      - 'supabase/yamaportal-search-identity-link.sql'
+      - 'products/yamasearch/**'
+      - 'products/yamaportal/preview/dist/account-ui.js'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate UI and registry behavior
+        run: |
+          node --check products/yamaportal/preview/dist/admin-ui.js
+          node --check products/yamaportal/preview/dist/account-ui.js
+          node tests/admin-ui.cjs
+          node tests/platform-roles.cjs
+          node --test tests/yamaportal-project-registry-api.test.cjs
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: registry_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: local_ci_only
+      PGDATABASE: registry_ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and test real PostgreSQL roles
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/yamaportal-registry-auth.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamachat-owner-check.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase1.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase2.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase1.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase2.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/yamaportal-registry-jwt.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase3.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase3.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/yamaportal-link-vault.sql
+          psql -v ON_ERROR_STOP=1 -f products/yamasearch/supabase/portal-link-proof.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-search-identity-link.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-search-identity-link.sql
+  search-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build products/yamasearch/YamaSearch.csproj -c Release
+      - run: dotnet build products/yamasearch/tests/AccountInitializationSmoke/AccountInitializationSmoke.csproj -c Release
+      - run: dotnet run --project products/yamasearch/tests/AccountInitializationSmoke/AccountInitializationSmoke.csproj -c Release --no-build -- --default-mode-test

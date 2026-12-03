@@ -1,7 +1,7 @@
 {
   "product": "YamaSearch",
-  "version": "0.3.36",
-  "notes": "V anonymním okně zůstane ukládání hesel vypnuté i po změně nastavení YamaShield. Obnova více oken a připnutých karet, průběžné ukládání relace, znovuotevření zavřené karty přes Ctrl+Shift+T a úspornější práce s neaktivními kartami. Vylepšená obnova profilu ze zálohy a kontrola staženého instalátoru před spuštěním.",
+  "version": "0.3.37",
+  "notes": "Společný účet Yamaportal je výchozí pro nové instalace Windows. Starší relace a volby zůstávají zachované. Bezpečné jednorázové propojení původního účtu YamaSearch bez mazání dat.",
   "portableUrl": "https://updates.yamachat.eu/yamasearch/YamaSearch-Portable-latest.zip",
   "installerUrl": "https://updates.yamachat.eu/yamasearch/YamaSearch-Setup-latest.exe"
 }

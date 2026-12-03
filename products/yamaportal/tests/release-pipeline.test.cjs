@@ -44,10 +44,12 @@ test('Pages release verification follows the current package version',()=>{
   assert.match(pagesBuilder,/product:'Yamaportal',version:portalPackage\.version/);
 });
 
-test('production Pages deploy waits for a verified release-feed commit',()=>{
+test('production Pages deployment is limited to verified release feed and explicit existing web hotfix paths',()=>{
   const push=pagesWorkflow.match(/push:[\s\S]*?paths:([\s\S]*?)permissions:/)?.[1]||'';
   assert.match(push,/release-feed\.json/);
-  assert.doesNotMatch(push,/preview\/dist|yamaconvert|prepare-cloudflare-pages/);
+  // Existing web-only hotfix exceptions are explicitly allowlisted; no broad path trigger.
+  const paths=[...push.matchAll(/^\s*-\s*'([^']+)'/gm)].map(item=>item[1]);
+  assert.deepEqual(paths.sort(),['release-feed.json','products/yamaportal/preview/dist/yamahost-ui.js','products/yamaportal/preview/dist/app.js'].sort());
   assert.ok(releaseWorkflow.includes('git commit -m \"Record Yamaportal $VERSION release\"'));
   assert.ok(!releaseWorkflow.includes('[skip ci]'));
   assert.ok(releaseWorkflow.includes('actions: write'));
@@ -56,7 +58,7 @@ test('production Pages deploy waits for a verified release-feed commit',()=>{
 
 test('Yamaportal is listed with working web, PWA and current download routes',()=>{
   assert.match(app,/id:'yamaportal',name:'Yamaportal',icon:'yamaportal\.png'/);
-  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert'\]\)/);
+  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert','yamahost-launcher','azeroth-kingdoms'\]\)/);
   assert.match(app,/id==='yamaportal'\?'<button class="primary" data-detail="yamaportal"/);
   assert.match(links,/Otevřít web \/ PWA/);
   assert.match(links,/data-portal-route="stazeni"/);
