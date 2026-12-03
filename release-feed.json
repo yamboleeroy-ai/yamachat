@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamasearch:windows:0.3.37",
+      "app": "yamasearch",
+      "kind": "update",
+      "version": "0.3.37",
+      "title": "YamaSearch 0.3.37",
+      "summary": "Společný účet Yamaportal je výchozí pro nové instalace Windows. Starší relace a volby zůstávají zachované. Bezpečné jednorázové propojení původního účtu YamaSearch bez mazání dat.",
+      "details": "Společný účet Yamaportal je výchozí pro nové instalace Windows. Starší relace a volby zůstávají zachované. Bezpečné jednorázové propojení původního účtu YamaSearch bez mazání dat.",
+      "releasedAt": "2026-12-03T10:28:44.226Z",
+      "platforms": [
+        "Windows"
+      ]
+    },
+    {
       "id": "yamasearch:windows:0.3.36",
       "app": "yamasearch",
       "kind": "update",
