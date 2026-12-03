@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamaportal:v0.2.6",
+      "app": "yamaportal",
+      "kind": "update",
+      "version": "0.2.6",
+      "title": "Yamaportal 0.2.6",
+      "summary": "Centrální správa projektů a účtů, zabezpečený Owner přístup a propojení původního účtu YamaSearch.",
+      "details": "Vlastník získává centrální registr projektů, plánované přístupy a role uživatelů s historií změn. Nová správa vyžaduje ověřený druhý faktor a platnou relaci. Původní účet YamaSearch lze připojit po ověření obou identit jednorázovým kódem; jeho data se nemažou ani automaticky neslučují. Vynucování projektových pravidel zůstává ve stínovém režimu, dokud jednotlivé aplikace nemají ověřené serverové napojení.",
+      "releasedAt": "2026-12-03T10:29:51.132Z",
+      "platforms": [
+        "Web / PWA",
+        "Windows"
+      ]
+    },
+    {
       "id": "yamasearch:windows:0.3.37",
       "app": "yamasearch",
       "kind": "update",
