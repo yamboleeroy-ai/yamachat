@@ -3,10 +3,13 @@ on:
   push:
     branches:
       - feature/yamaportal-central-identity-phase1
+      - feature/yamaportal-server-access-enforcement
   pull_request:
     branches: [main]
     paths:
       - 'supabase/yamaportal-project-registry-phase*.sql'
+      - 'supabase/yamaportal-project-enforcement-*.sql'
+      - 'tests/yamaportal-project-enforcement*.sql'
       - 'supabase/functions/yamaportal-project-registry/**'
       - 'products/yamaportal/preview/dist/admin-ui.js'
       - 'tests/yamaportal-project-registry*'
@@ -70,6 +73,9 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f products/yamasearch/supabase/portal-link-proof.sql
           psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-search-identity-link.sql
           psql -v ON_ERROR_STOP=1 -f tests/yamaportal-search-identity-link.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-enforcement-core.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-enforcement-owner-rpc.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-enforcement-core.sql
   search-windows:
     runs-on: windows-latest
     timeout-minutes: 15
