@@ -64,7 +64,7 @@
     const list=registryNode(panel,'list');list.replaceChildren();
     for(const p of projects){const row=document.createElement('p');row.textContent=p.display_name+' · '+({shared:'společný účet',external:'samostatná identita',unverified:'neověřeno',offline:'offline'}[p.identity_mode]||p.identity_mode)+' · '+({discovered:'nalezeno',shadow:'testovací režim',enforced:'vynucováno'}[p.integration_state]||p.integration_state);list.append(row);}
   }
-  function registryUserRows(panel,userId,result,audit){
+  function registryUserRows(panel,userId,result,audit,links){
     const editor=registryNode(panel,'editor');editor.replaceChildren();
     for(const row of result.rows||[]){
       const form=document.createElement('div');form.className='admin-role-editor';
@@ -79,7 +79,8 @@
       const reason=document.createElement('input');reason.placeholder='Důvod změny';reason.maxLength=500;reason.setAttribute('aria-label','Důvod změny '+row.display_name);reason.dataset.registryReason='';
       const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Uložit plánovaný přístup';save.dataset.registryAction='save';save.dataset.projectKey=row.project_key;save.dataset.userId=userId;
       for(const el of [state,role,reason,save])el.disabled=result.writes_enabled!==true;
-      form.append(title,note,state,role,reason,save);editor.append(form);
+      const link=document.createElement('p');link.className='caption';link.textContent=links===null?'Propojení nelze ověřit.':links.some(item=>item.project_key===row.project_key)?'Ověřeně propojený původní účet.':row.identity_mode==='external'?'Původní účet není ověřeně propojený.':'Samostatné propojení není evidováno.';
+      form.append(title,note,link,state,role,reason,save);editor.append(form);
     }
     const log=registryNode(panel,'audit');log.replaceChildren();
     const heading=document.createElement('h4');heading.textContent='Historie změn přístupu';log.append(heading);
@@ -92,8 +93,8 @@
   async function loadRegistryUser(sb,panel){
     const id=registryNode(panel,'user').value;if(!id)throw new Error('Vyber účet.');
     registryNode(panel,'editor').replaceChildren();registryNode(panel,'audit').replaceChildren();
-    const [result,audit]=await Promise.all([registryCall(sb,'get-user-projects',{user_id:id}),registryCall(sb,'get-access-audit',{user_id:id})]);
-    if(panel.isConnected&&registryNode(panel,'user').value===id)registryUserRows(panel,id,result,audit);
+    const [result,audit,linkResult]=await Promise.all([registryCall(sb,'get-user-projects',{user_id:id}),registryCall(sb,'get-access-audit',{user_id:id}),sb.rpc('yama_owner_project_links',{p_target:id})]);
+    if(panel.isConnected&&registryNode(panel,'user').value===id)registryUserRows(panel,id,result,audit,linkResult.error||!Array.isArray(linkResult.data)?null:linkResult.data);
   }
   document.addEventListener('change',event=>{
     if(!event.target.matches('[data-registry-user]'))return;
