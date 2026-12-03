@@ -80,3 +80,4 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet build products/yamasearch/YamaSearch.csproj -c Release
       - run: dotnet build products/yamasearch/tests/AccountInitializationSmoke/AccountInitializationSmoke.csproj -c Release
+      - run: dotnet run --project products/yamasearch/tests/AccountInitializationSmoke/AccountInitializationSmoke.csproj -c Release --no-build -- --default-mode-test
