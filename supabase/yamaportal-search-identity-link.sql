@@ -106,4 +106,22 @@ end;
 $$;
 revoke all on function public.yama_my_project_links() from public,anon,authenticated,service_role;
 grant execute on function public.yama_my_project_links() to authenticated;
+-- Owner sees verified associations without exposing external account identifiers.
+create function public.yama_owner_project_links(p_target uuid)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  actor uuid := private.yama_link_actor(false);
+  session_id uuid := (auth.jwt()->>'session_id')::uuid;
+  result jsonb;
+begin
+  if auth.jwt()->>'aal' is distinct from 'aal2' or not public.service_yama_active_owner_session(actor,session_id) then
+    raise exception 'Owner MFA required' using errcode='42501';
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object('project_key',l.project_key,'verified_at',l.verified_at) order by l.project_key),'[]'::jsonb)
+    into result from public.yama_identity_links l where l.user_id=p_target;
+  return result;
+end;
+$$;
+revoke all on function public.yama_owner_project_links(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.yama_owner_project_links(uuid) to authenticated;
 commit;
