@@ -1,0 +1,21 @@
+name: Verify YamaTranslate 0.24.1 public installer
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/yamatranslate-public-verify.yml'
+      - 'scripts/verify-yamatranslate-release.cjs'
+      - 'products/yamaportal/tests/yamatranslate-release.test.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test products/yamaportal/tests/yamatranslate-release.test.cjs
+      - run: node scripts/verify-yamatranslate-release.cjs
