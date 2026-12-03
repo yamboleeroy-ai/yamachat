@@ -286,6 +286,36 @@ public sealed class AccountService
         }
     }
 
+    public async Task<string> IssuePortalLinkProofAsync(Guid centralUserId, CancellationToken cancellationToken = default)
+    {
+        await _oauthGate.WaitAsync(cancellationToken);
+        try
+        {
+            await _stateGate.WaitAsync(cancellationToken);
+            try
+            {
+                if (_usePortalAccount || _config.BackendUrl.TrimEnd('/') != "https://bdfrzupieygsutraxyjx.supabase.co" || centralUserId == Guid.Empty)
+                    throw new InvalidOperationException("Nejdřív se přihlas ke svému původnímu účtu YamaSearch.");
+                await EnsureSessionCoreAsync(cancellationToken);
+                if (_session is null) throw new InvalidOperationException("Přihlášení vypršelo.");
+                var url = new Uri(_config.RestBaseUri, "rpc/yamasearch_issue_portal_link").AbsoluteUri;
+                using var request = CreateRequest(HttpMethod.Post, url, _session.AccessToken, pathIsAbsolute: true);
+                request.Content = JsonContent.Create(new { p_central_user_id = centralUserId });
+                using var response = await Client.SendAsync(request, cancellationToken);
+                if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.Unauthorized)
+                    throw new InvalidOperationException("Odhlas se a znovu se přihlas k původnímu účtu, potom vytvoř nový kód.");
+                await EnsureSuccessAsync(response, cancellationToken);
+                using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+                var proof = json.RootElement.GetProperty("proof").GetString();
+                if (string.IsNullOrEmpty(proof) || proof.Length > 220 || !proof.StartsWith("v1.", StringComparison.Ordinal))
+                    throw new InvalidOperationException("Server nevrátil platný propojovací kód.");
+                return proof;
+            }
+            finally { _stateGate.Release(); }
+        }
+        finally { _oauthGate.Release(); }
+    }
+
     public async Task LinkIdentityAsync(AccountProviderSnapshot provider, CancellationToken cancellationToken = default)
     {
         if (!CanLinkIdentities)
