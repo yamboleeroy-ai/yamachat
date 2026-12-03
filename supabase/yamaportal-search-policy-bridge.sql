@@ -10,6 +10,7 @@ declare
   i integer;
   now_epoch bigint:=floor(extract(epoch from statement_timestamp()))::bigint;
   mode_value text;
+  active boolean;
   links jsonb;
   body text;
 begin
@@ -26,11 +27,11 @@ begin
   presented:=decode(p_signature,'hex');
   for i in 0..31 loop difference:=difference | (get_byte(expected,i)#get_byte(presented,i)); end loop;
   if difference<>0 then raise exception 'Invalid bridge proof' using errcode='42501'; end if;
-  select case when integration_state='enforced' then desired_access else 'enabled' end into strict mode_value
+  select case when integration_state='enforced' then desired_access else 'enabled' end, integration_state='enforced' into strict mode_value,active
     from public.yama_projects where project_key='yamasearch';
   select coalesce(jsonb_object_agg(l.external_subject,jsonb_build_object(
-    'read',coalesce(public.service_is_platform_owner(l.user_id),false) or (mode_value<>'disabled' and coalesce(a.access_state,'allowed')<>'denied'),
-    'write',coalesce(public.service_is_platform_owner(l.user_id),false) or (mode_value='enabled' and coalesce(a.access_state,'allowed')='allowed')
+    'read',coalesce(public.service_is_platform_owner(l.user_id),false) or (mode_value<>'disabled' and (not active or coalesce(a.access_state,'allowed')<>'denied')),
+    'write',coalesce(public.service_is_platform_owner(l.user_id),false) or (mode_value='enabled' and (not active or coalesce(a.access_state,'allowed')='allowed'))
   )),'{}'::jsonb) into links
     from public.yama_identity_links l
     left join public.yama_project_access a on a.project_key=l.project_key and a.user_id=l.user_id
