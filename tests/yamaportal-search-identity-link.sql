@@ -16,7 +16,7 @@ begin
      has_function_privilege('anon','public.yama_link_search_identity(text)','EXECUTE') or
      has_function_privilege('anon','public.yama_my_project_links()','EXECUTE') or
      has_function_privilege('anon','public.yama_owner_project_links(uuid)','EXECUTE') or
-     has_table_privilege('authenticated','vault.decrypted_secrets','SELECT') then
+     has_schema_privilege('authenticated','vault','USAGE') then
     raise exception 'Unexpected public secret or proof privilege';
   end if;
   claims := jsonb_build_object('role','authenticated','sub',legacy,'session_id',legacy_session,'amr',jsonb_build_array(jsonb_build_object('method','oauth','timestamp',extract(epoch from now())::bigint)));
