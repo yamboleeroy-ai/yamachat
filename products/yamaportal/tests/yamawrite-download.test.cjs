@@ -37,7 +37,7 @@ test('YamaWrite card and detail render the verified download even before metadat
  const source=app.slice(0,app.indexOf('function renderWelcome'));
  const context={document:{querySelector:()=>null},YamaAppLinks:links};
  vm.runInNewContext(source+'\n;globalThis.card=cards(["write"]);',context);
- assert.match(context.card,/Windows 0\\.9\\.2/);
+ assert.ok(context.card.includes('Windows 0.9.2'));
  assert.ok(context.card.includes('href="'+url+'"'));
  assert.ok(context.card.includes('Stáhnout pro Windows'));
  assert.doesNotMatch(context.card,/Připravuje se/);
