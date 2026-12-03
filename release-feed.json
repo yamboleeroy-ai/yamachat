@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamaportal:v0.2.7",
+      "app": "yamaportal",
+      "kind": "update",
+      "version": "0.2.7",
+      "title": "Yamaportal 0.2.7",
+      "summary": "Vlastník může řídit skutečný přístup a režimy služeb v ověřených serverových rozsazích.",
+      "details": "Přístup je nově serverově vynucován pro komunitní chat a fórum Portalu, herní operace YamaRealms, cloudový registr YamaView a databázové operace i soukromá média YamaChatu. Změny vyžadují čerstvé MFA a jsou auditované. Rozhraní rozlišuje skutečně vynucované a plánované projekty. Společný profil, obnova hesla, bezpečnostní hlášení a existující uživatelská data zůstávají zachované. Projektové role jsou evidenční, dokud je aplikace sama nezapojí; samostatné backendy a přímá peer-to-peer spojení nejsou touto verzí automaticky blokována.",
+      "releasedAt": "2026-12-03T10:51:22.776Z",
+      "platforms": [
+        "Web / PWA",
+        "Windows"
+      ]
+    },
+    {
       "id": "yamaportal:v0.2.6",
       "app": "yamaportal",
       "kind": "update",
