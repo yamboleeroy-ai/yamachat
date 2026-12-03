@@ -8,7 +8,7 @@ const roles = new Set(['project_admin','developer','moderator','tester','user'])
 // Writes are opt-in only after staged integration tests; legacy apps are not enforcing these rules.
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get('origin')
-  const allow = (Deno.env.get('YAMA_REGISTRY_ALLOWED_ORIGINS') || 'https://yamachat.eu')
+  const allow = (Deno.env.get('YAMA_REGISTRY_ALLOWED_ORIGINS') || 'https://yamachat.eu,http://127.0.0.1:4188')
     .split(',').map(s => s.trim()).filter(Boolean)
   const headers: Record<string, string> = {
     'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8',
