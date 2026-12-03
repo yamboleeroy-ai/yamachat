@@ -5,9 +5,11 @@ const path=require('node:path');
 const links=require('../preview/dist/app-links.js');
 const root=path.resolve(__dirname,'../../..');
 const url='https://updates.yamachat.eu/yamawrite/YamaWrite-Setup-0.9.2-x64.exe';
-test('YamaWrite only links the approved installer after a successful availability check',()=>{
+test('YamaWrite retains the published installer when metadata is missing, but rejects explicitly invalid records',()=>{
  const entry={id:'write-installer',url,available:true,status:200,version:'0.9.2'};
- assert.equal(links.verified({results:[]},'write').length,0);
+ assert.equal(links.verified({results:[]},'write')[0].url,url);
+ assert.equal(links.verified(null,'write')[0].url,url);
+ assert.equal(links.verified(null,'help').length,0);
  assert.equal(links.verified({results:[{...entry,available:false}]},'write').length,0);
  assert.equal(links.verified({results:[{...entry,url:'https://example.com/fake.exe'}]},'write').length,0);
  assert.equal(links.verified({results:[entry]},'write')[0].url,url);
@@ -25,4 +27,20 @@ test('availability endpoint fails closed for missing, redirected, or wrong-size 
   global.fetch=async()=>{throw Error('network');};
   assert.equal((await (await onRequestGet()).json()).available,false);
  }finally{global.fetch=saved;}
+});
+
+test('YamaWrite card and detail render the verified download even before metadata loads',()=>{
+ const vm=require('node:vm');
+ const app=fs.readFileSync(path.join(__dirname,'../preview/dist/app.js'),'utf8');
+ const availability=JSON.parse(fs.readFileSync(path.join(__dirname,'../preview/dist/app-availability.json'),'utf8'));
+ assert.equal(availability.results.find(x=>x.id==='write-installer').sha256,'329bfb93b83c69d7bc08b3b5073d9ef51d7628f6a799441a481b25ea4e53145c');
+ const source=app.slice(0,app.indexOf('function renderWelcome'));
+ const context={document:{querySelector:()=>null},YamaAppLinks:links};
+ vm.runInNewContext(source+'\n;globalThis.card=cards(["write"]);',context);
+ assert.match(context.card,/Windows 0\\.9\\.2/);
+ assert.ok(context.card.includes('href="'+url+'"'));
+ assert.ok(context.card.includes('Stáhnout pro Windows'));
+ assert.doesNotMatch(context.card,/Připravuje se/);
+ assert.ok(links.markup(null,'write').includes(url));
+ assert.ok(!app.includes('checkYamaWriteDownload'));
 });
