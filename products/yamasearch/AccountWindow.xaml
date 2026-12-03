@@ -117,6 +117,15 @@
                          Style="{StaticResource YamaSubtleText}" Margin="0,8,0,12"/>
               <CheckBox x:Name="RememberSessionActiveCheckBox" Content="Zůstat přihlášen na tomto zařízení"
                         Foreground="#D7E9F8" Margin="0,0,0,12" Checked="RememberSession_Changed" Unchecked="RememberSession_Changed"/>
+              <StackPanel x:Name="PortalLinkPanel" Visibility="Collapsed" Margin="0,0,0,16">
+                <TextBlock Text="Připojit původní účet k Yamaportalu" Style="{StaticResource YamaSectionTitle}" TextWrapping="Wrap"/>
+                <TextBlock Text="V Yamaportalu otevři Propojené aplikace a zkopíruj ID společného účtu. Po čerstvém přihlášení zde vytvoř jednorázový kód. Původní data zůstanou zachována." Style="{StaticResource YamaSubtleText}" TextWrapping="Wrap" Margin="0,8,0,8"/>
+                <TextBlock Text="ID společného účtu" Style="{StaticResource YamaSubtleText}"/>
+                <TextBox x:Name="PortalLinkId" MaxLength="36" Margin="0,4,0,8"/>
+                <Button x:Name="PortalLinkIssueButton" Content="Vytvořit jednorázový kód" Click="PortalLinkIssue_Click" Style="{StaticResource YamaSecondaryButton}"/>
+                <TextBox x:Name="PortalLinkProof" IsReadOnly="True" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,8,0,0"/>
+                <TextBlock x:Name="PortalLinkStatus" Style="{StaticResource YamaSubtleText}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+              </StackPanel>
               <Button Content="Odhlásit toto zařízení" Style="{StaticResource YamaDangerButton}" HorizontalAlignment="Left" Click="SignOut_Click"/>
             </StackPanel>
           </Border>
