@@ -45,9 +45,13 @@
   let registryFactor=null, registryActor=null, registryPending=false, registryBusy=false;
   const registryNode=(panel,name)=>panel.querySelector('[data-registry-'+name+']');
   async function registryCall(sb,action,extra={}) {
-    const {data,error}=await sb.functions.invoke('yamaportal-project-registry',{body:{action,...extra}});
-    if(error){let message='Registr není dostupný nebo vyžaduje ověření MFA.';try{const result=await error.context?.json();if(typeof result?.error==='string')message=result.error;}catch{}throw new Error(message);}
-    if(!data||data.error)throw new Error(data?.error||'Neplatná odpověď registru.');
+    const {data,error}=await sb.rpc('yama_owner_registry',{p_action:action,p_payload:extra});
+    if(error){
+      if(error.code==='42501')throw new Error('Přístup odmítnut. Ověř účet a aktuální MFA; pro změnu přístupu ověř kód znovu.');
+      if(error.code==='22023')throw new Error('Neplatná změna nebo projekt mimo testovací režim.');
+      throw new Error('Centrální registr není dostupný nebo změna nebyla přijata.');
+    }
+    if(!data||data.error)throw new Error('Neplatná odpověď registru.');
     return data;
   }
   function registryUsers(users){
