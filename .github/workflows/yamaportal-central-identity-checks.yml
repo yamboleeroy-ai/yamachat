@@ -58,3 +58,6 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase2.sql
           psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase1.sql
           psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase2.sql
+          psql -v ON_ERROR_STOP=1 -f tests/fixtures/yamaportal-registry-jwt.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/yamaportal-project-registry-phase3.sql
+          psql -v ON_ERROR_STOP=1 -f tests/yamaportal-project-registry-phase3.sql
