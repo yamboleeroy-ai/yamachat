@@ -15,9 +15,10 @@
     return [...latest].map(([platform,version])=>`${platform} ${version}`).join(' · ');
   }
   function updateCardVersions(releases){
+    const cardIds={yamachat:'chat',yamasearch:'search',yamahelp:'help',yamaview:'view',yamaconvert:'convert',yamawrite:'write',yamahost:'yamahost-launcher',yamatranslate:'yamatranslate'};
     for(const app of Object.keys(names)){
       const summary=versionSummary(app,releases);if(!summary)continue;
-      document.querySelectorAll(`.card.app-${app} .app-status`).forEach(status=>{status.textContent=summary;status.title=`Poslední ověřené verze podle platformy: ${summary}`;status.setAttribute('aria-label',`Vydané verze: ${summary}`);});
+      document.querySelectorAll(`.card.app-${cardIds[app]||app} .app-status`).forEach(status=>{status.textContent=summary;status.title=`Poslední ověřené verze podle platformy: ${summary}`;status.setAttribute('aria-label',`Vydané verze: ${summary}`);});
     }
   }
   const date=value=>new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium'}).format(new Date(value));
@@ -29,4 +30,5 @@
   async function render(){const host=document.querySelector('#release-feed');try{const response=await fetch('release-feed.json',{cache:'no-store'});if(!response.ok)throw new Error('feed-unavailable');const feed=await response.json();const allItems=(Array.isArray(feed.releases)?feed.releases:[]).filter(valid).sort((a,b)=>Date.parse(b.releasedAt)-Date.parse(a.releasedAt));const items=allItems.slice(0,4);window.YamaReleaseFeed.items=items;window.YamaReleaseFeed.allItems=allItems;updateCardVersions(allItems);if(!host)return;if(!items.length){host.innerHTML='<div class="activity-empty"><span aria-hidden="true">◷</span><p>Ověřená vydání a jejich popisy se objeví po zveřejnění aktualizace. Zde se zobrazují pouze vydané verze.</p></div>';return;}host.innerHTML=items.map(item=>`<button type="button" class="release-row" data-release-id="${escape(item.id)}"><span class="release-icon-wrap">${appIcon(item.app)}</span><span class="release-copy"><strong>${escape(names[item.app])} · ${escape(item.title)}</strong><span>Verze ${escape(item.version)} · ${escape(item.platforms.join(' · '))}</span></span><time datetime="${escape(item.releasedAt)}">${escape(date(item.releasedAt))}</time><span class="release-arrow" aria-hidden="true">›</span></button>`).join('');}catch{if(host)host.innerHTML='<div class="activity-empty"><span aria-hidden="true">◷</span><p>Informace o vydání teď nejsou dostupné. Zkus to později.</p></div>';}}
   window.YamaReleaseFeed={items:[],allItems:[],versionSummary,render};
 })();
+
 

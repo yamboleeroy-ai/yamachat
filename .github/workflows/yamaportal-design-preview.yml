@@ -1,0 +1,63 @@
+name: Yamaportal design preview
+
+on:
+  push:
+    branches: [yamaportal-redesign-preview]
+    paths:
+      - 'products/yamaportal/preview/dist/**'
+      - 'scripts/build-web.mjs'
+      - 'scripts/prepare-cloudflare-pages.mjs'
+      - 'scripts/check.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yamaportal-design-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      YAMACONVERT_DOWNLOADER_URL: ${{ vars.YAMACONVERT_DOWNLOADER_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify the static preview
+        run: |
+          set -euo pipefail
+          node scripts/build-web.mjs
+          node scripts/check.mjs
+          node scripts/prepare-cloudflare-pages.mjs
+          test -s web-dist/index.html
+          test -s web-dist/marketplace-theme.css
+          test -s web-dist/app.js
+      - name: Resolve the existing Yamaportal Pages project
+        id: project
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" > /tmp/pages-projects.json
+          node - <<'NODE' >> "$GITHUB_OUTPUT"
+          const fs=require('node:fs');
+          const data=JSON.parse(fs.readFileSync('/tmp/pages-projects.json','utf8'));
+          if(!data.success) throw Error('Cloudflare Pages project lookup failed');
+          const matches=(data.result||[]).filter(project=>(project.domains||[]).includes('yamachat.eu'));
+          if(matches.length!==1) throw Error(`Expected exactly one existing Pages project for yamachat.eu, found ${matches.length}`);
+          const project=matches[0];
+          if(project.production_branch!=='main') throw Error(`Production branch mismatch: ${project.production_branch}`);
+          process.stdout.write(`name=${project.name}\n`);
+          NODE
+      - name: Deploy only to the isolated preview branch
+        env:
+          PAGES_PROJECT_NAME: ${{ steps.project.outputs.name }}
+        run: npx --yes wrangler@latest pages deploy web-dist --project-name "$PAGES_PROJECT_NAME" --branch yamaportal-redesign-preview
+
