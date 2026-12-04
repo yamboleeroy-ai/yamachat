@@ -222,3 +222,20 @@ body:has(nav a.active:not([href="#domu"])) .hero { display:none; }
 #account-dialog.account-profile-dialog .account-page{padding:0;border:0;background:transparent;box-shadow:none}
 #account-dialog.account-profile-dialog .account-page .profile-heading{padding-right:42px}
 @media(max-width:600px){#account-dialog.account-profile-dialog{inset:auto 0 0;width:100%;max-width:none;max-height:92dvh;transform:none;border-radius:22px 22px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom))}}
+/* Unified welcome and sign-in panel */
+.hero.unified-welcome{gap:0;padding:0;align-items:stretch;overflow:hidden;border:1px solid #344d68;border-radius:20px;background:linear-gradient(125deg,#0d2539,#111d34 57%,#16152b);box-shadow:0 18px 48px #02071144}
+.hero.unified-welcome .dashboard-intro{align-self:stretch;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(26px,3.2vw,42px);border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left}
+.hero.unified-welcome .dashboard-intro::after{right:-22%;top:-25%;width:58%;opacity:.5}
+.hero.unified-welcome .dashboard-intro .eyebrow{align-self:flex-start;margin-bottom:5px;text-align:left;letter-spacing:.22em}
+.hero.unified-welcome .dashboard-intro h1{max-width:12ch;font-size:clamp(34px,3vw,46px);line-height:1.06;letter-spacing:-.045em;margin:0 0 12px;text-align:left;text-wrap:balance}
+.hero.unified-welcome .dashboard-intro>p:not(.eyebrow){max-width:42ch;margin:4px 0;color:#c6d6e5;font-size:14px;line-height:1.6;text-align:left}
+.hero.unified-welcome .intro-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px;margin-top:12px}
+.hero.unified-welcome .intro-actions a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;font-size:13px}
+.hero.unified-welcome .intro-actions .secondary{margin-top:0}
+.hero.unified-welcome .intro-highlights{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.hero.unified-welcome .intro-highlights a{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:4px 10px;border:1px solid #7691aa35;border-radius:999px;background:#07152555;color:#c0d0e1;font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.hero.unified-welcome .intro-highlights a:hover{border-color:#6ecbe886;background:#10304a;color:#ecfaff}
+.hero.unified-welcome .intro-highlights i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:linear-gradient(135deg,#62e7ee,#ad83ff);box-shadow:0 0 9px #67dbea80}
+.hero.unified-welcome .panel.guest-summary,.hero.unified-welcome .account-summary:not(.guest-summary){align-self:stretch;margin:0;padding:clamp(20px,2.4vw,30px);border:0;border-left:1px solid #42607a80;border-radius:0;background:linear-gradient(145deg,#17263a80,#111a2b99);box-shadow:none}
+@media(max-width:760px){.hero.unified-welcome{border-radius:18px}.hero.unified-welcome .dashboard-intro{padding:26px 22px}.hero.unified-welcome .panel.guest-summary,.hero.unified-welcome .account-summary:not(.guest-summary){border-left:0;border-top:1px solid #42607a80;padding:22px}}
+@media(max-width:420px){.hero.unified-welcome .dashboard-intro h1{max-width:13ch}.hero.unified-welcome .intro-highlights{gap:6px}.hero.unified-welcome .intro-highlights a{padding-inline:8px;font-size:11px}.hero.unified-welcome .intro-actions a{justify-content:center;width:100%}}

@@ -21,6 +21,7 @@ const cards=(ids=['yamaportal','chat','search','help','view','convert','write','
 function renderWelcome(active){
  const host=document.querySelector('.hero');if(!host)return;
  host.hidden=active!=='domu';
+ host.classList.add('unified-welcome');
  const account=YamaAccountUI.dashboardSummary();
  const title=account.signedIn?`Vítej zpět v Yamaportalu,<br><span>${escapeHTML(account.name)}!</span>`:'Objev aplikace<br><span>od Yama.</span>';
  const membership=account.memberSince?`<div class="account-fact"><span>Členem od</span><strong>${escapeHTML(account.memberSince)}</strong></div>`:'<div class="account-fact"><span>Profil</span><strong>Údaje z účtu Yamachat</strong></div>';
