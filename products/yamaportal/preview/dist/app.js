@@ -25,7 +25,7 @@ function renderWelcome(active){
  const ownerLink=window.YamaAdminUI?.isAdmin()?'<a class="secondary owner-entry" href="#sprava">Správa Yamaportalu · Yama Control Center →</a>':'';
  const inlineAccount=active==='domu';
  const accountPanel=account.signedIn?`<section class="panel account-summary" aria-label="Stav Yama účtu"><div class="summary-profile">${account.avatar}<div><span class="account-active"><i aria-hidden="true"></i>Yama účet aktivní</span><strong>${escapeHTML(account.name)}</strong><span>${escapeHTML(account.email)}</span></div></div><div class="account-facts"><div class="account-fact"><span>Společný profil</span><strong>Yamachat · Yamaportal</strong></div>${membership}</div>${inlineAccount ? '<details class="card-account-editor"><summary>⚙ Spravovat účet</summary>'+YamaAccountUI.profilePage()+'</details>' : '<a class="primary" href="#profil">Spravovat účet →</a>'}${ownerLink}</section>`:`<section class="panel account-summary guest-summary" aria-label="Přihlášení k Yama účtu"><div><div class="signin-heading"><img src="assets/yamaportal-192.png" width="44" height="44" alt=""><div><h2>Přihlášení</h2><small>Společný účet Yama</small></div></div><p>Přihlas se stávajícím účtem Yamachat. Veřejný přehled aplikací je dostupný i bez přihlášení.</p></div>${inlineAccount ? YamaAccountUI.authForm?.(true) || '' : '<a class="primary" href="#profil">Přihlásit se →</a><button class="secondary" data-account="register">Vytvořit účet</button>'}</section>`;
- host.innerHTML=`<div class="dashboard-intro"><p class="eyebrow">YAMAPORTAL</p><h1>${title}</h1><p>Komunikuj v Yamachatu, spusť vlastní herní server nebo si vyber nástroj pro práci.</p><div class="intro-actions"><a class="primary" href="#aplikace">Procházet aplikace →</a><a class="secondary" href="#stazeni">Stáhnout Yamaportal</a></div></div>${accountPanel}`;
+ host.innerHTML=`<div class="dashboard-intro"><p class="eyebrow">YAMAPORTAL</p><h1>${title}</h1><p>Komunikuj v Yamachatu, spusť vlastní herní server nebo si vyber nástroj pro práci.</p><div class="intro-actions"><a class="primary" href="#aplikace">Procházet aplikace →</a><a class="secondary" href="#stazeni">Stáhnout Yamaportal</a></div><div class="intro-highlights"><a href="#aplikace"><i></i>Herní servery</a><a href="#aplikace"><i></i>Nástroje</a><a href="#aktualizace"><i></i>Novinky</a></div></div>${accountPanel}`;
 }
 const names={yamahost:'YamaHost',stazeni:'Stažení Yamaportalu',consent:'Propojení YamaSearch',yamachat:'Yamachat',sprava:'Správa Yamaportalu',domu:'Domů',aplikace:'Aplikace',profil:'Můj profil',propojeni:'Propojení',nastaveni:'Nastavení',aktualizace:'Aktualizace','live-chat':'Živý chat',forum:'Fórum'};
 function renderPage(){const route=location.hash.slice(1)||'domu';const active=Object.hasOwn(names,route)?route:'domu';document.querySelectorAll('nav a').forEach(a=>{const selected=a.hash==='#'+active;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderWelcome(active);
@@ -83,3 +83,27 @@ document.addEventListener('input', event => {
   }
   catalog.querySelector('[data-catalog-count]').textContent = count ? 'Počet aplikací: ' + count : 'Žádná aplikace neodpovídá hledání.';
 });
+
+function animatePortalCards() {
+  const cards = document.querySelectorAll('.catalog .card:not([data-motion-ready])');
+  if (!cards.length) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    cards.forEach(card => { card.dataset.motionReady = 'true'; });
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('is-entering');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.08 });
+  cards.forEach((card, index) => {
+    card.dataset.motionReady = 'true';
+    card.classList.add('is-entering');
+    card.style.transitionDelay = Math.min(index % 6, 5) * 55 + 'ms';
+    observer.observe(card);
+  });
+}
+new MutationObserver(animatePortalCards).observe(document.querySelector('#page'), { childList: true, subtree: true });

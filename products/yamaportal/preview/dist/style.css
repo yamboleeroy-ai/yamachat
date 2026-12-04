@@ -186,3 +186,32 @@ body:has(nav a.active:not([href="#domu"])) .hero { display:none; }
 .hero .dashboard-intro { align-self:stretch; display:flex; flex-direction:column; justify-content:center; }
 .hero .dashboard-intro::after { opacity:.62; }
 .guest-summary .card-providers:has(button) { margin-bottom:12px; }
+
+/* Compact desktop dashboard and account card */
+.hero { grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr); gap:18px; padding:12px 0 16px; }
+.hero .dashboard-intro { min-height:270px; padding:28px 32px; border-radius:18px; }
+.hero .dashboard-intro h1 { max-width:13ch; font-size:clamp(34px,3vw,48px); line-height:1.04; }
+.hero .dashboard-intro .eyebrow { margin-bottom:5px; }
+.hero .dashboard-intro p:not(.eyebrow) { margin:8px 0; font-size:14px; }
+.intro-actions { margin-top:12px; }
+.intro-actions a { min-height:40px; padding:8px 13px; font-size:13px; }
+.hero .panel.guest-summary { align-self:stretch; padding:22px; border-radius:18px; }
+.hero .account-summary:not(.guest-summary) { align-self:stretch; padding:20px; border-radius:18px; }
+.account-summary .summary-profile { margin-bottom:12px; }
+.account-summary .account-facts { margin:10px 0; }
+.account-summary .primary,.account-summary .secondary,.account-summary .owner-entry { min-height:40px; padding:8px 12px; margin-top:8px; font-size:13px; }
+.catalog .apps { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:14px; }
+.catalog .card { padding:18px; }
+.catalog .card h3 { font-size:17px; }
+.workspace nav { margin-bottom:4px; }
+@media(max-width:900px) {
+  .hero { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:12px; }
+  .hero .dashboard-intro { padding:24px; }
+  .hero .dashboard-intro h1 { font-size:clamp(32px,4vw,42px); }
+}
+@media(max-width:680px) {
+  .hero { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .hero .dashboard-intro { min-height:0; padding:22px 20px; }
+  .hero .dashboard-intro h1 { max-width:16ch; font-size:clamp(30px,8vw,40px); }
+  .hero .panel.guest-summary,.hero .account-summary:not(.guest-summary) { padding:18px; }
+}
