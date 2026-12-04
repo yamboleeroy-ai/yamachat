@@ -1,5 +1,5 @@
 // Candidate browser adapter for the private R2 gateway; not enabled on the live portal.
-const ENDPOINT = 'https://link-download.yamachat.eu';
+const ENDPOINT = 'https://yamalink-preview-download.yamboleeroy.workers.dev';
 export function privateReleaseClient(supabase) {
   return {
     auth: supabase.auth,
