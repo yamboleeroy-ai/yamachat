@@ -29,7 +29,8 @@ export async function downloadReleaseParts(client, release, writer, progress=()=
     let completed=0;
     for (const part of release.parts) {
       const {data,error}=await client.storage.from('yamalink-releases').download(part.path);
-      if(error || !data || data.size !== part.size) throw new Error('Část instalátoru se nepodařilo stáhnout.');
+      if(error) throw error;
+      if(!data || data.size !== part.size) throw new Error('Velikost části instalátoru nesouhlasí.');
       const bytes=await data.arrayBuffer();
       const digest=await crypto.subtle.digest('SHA-256',bytes);
       const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');

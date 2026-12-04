@@ -12,7 +12,7 @@ export function privateReleaseClient(supabase) {
         if(error || typeof token!=='string' || !token) return {data:null,error:new Error('Přihlas se znovu.')};
         try {
           const response=await fetch(ENDPOINT+'/yamalink/'+path,{method:'GET',headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error'});
-          if(!response.ok) return {data:null,error:new Error('Stažení není dostupné.')};
+          if(!response.ok) return {data:null,error:new Error('Stažení není dostupné (HTTP '+response.status+').')};
           return {data:await response.blob(),error:null};
         } catch { return {data:null,error:new Error('Stažení není dostupné.')}; }
       }};
