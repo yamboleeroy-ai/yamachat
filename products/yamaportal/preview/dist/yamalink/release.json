@@ -1,0 +1,35 @@
+{
+  "product": "YamaLink",
+  "channel": "development",
+  "version": "0.2.34",
+  "filename": "YamaLink-Setup-0.2.34-alfa.exe",
+  "totalBytes": 202436528,
+  "sha256": "286ad5177af1bb4043d63b259bb6f7dd236c4651f98af8410087096211ce9c58",
+  "parts": [
+    {
+      "path": "windows/0.2.34/part-000",
+      "size": 41943040,
+      "sha256": "f7aaaa76cba1bbd271afba6fe967985a132381b42b0c1c1b337d2abda4ee8e0a"
+    },
+    {
+      "path": "windows/0.2.34/part-001",
+      "size": 41943040,
+      "sha256": "909282936269b0336c61f782856cd586cb22a9a61b85acdb8d5c5f522487d037"
+    },
+    {
+      "path": "windows/0.2.34/part-002",
+      "size": 41943040,
+      "sha256": "1a915f89877b202b4b877b6aeacc0e78f1a3affb9f518407873bd1f2c66c13de"
+    },
+    {
+      "path": "windows/0.2.34/part-003",
+      "size": 41943040,
+      "sha256": "4ce7d68b5e0e99eae2b29b2f264ad6960b2f3555cda846f8b6b56d4311d615a2"
+    },
+    {
+      "path": "windows/0.2.34/part-004",
+      "size": 34664368,
+      "sha256": "cf793efa80e0984d6c2e7600ff2358f443b0d03fd17e30567a7c00468e579581"
+    }
+  ]
+}
