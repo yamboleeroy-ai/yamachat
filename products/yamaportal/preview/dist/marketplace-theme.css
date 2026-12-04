@@ -148,6 +148,113 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #release-detail{border-color:#454c42;background:#151815;color:#e9ede8}
 #release-detail .release-modal-details{border-color:#383e37;background:#101210;color:#c5ccc1}
 #release-detail .pill{border-color:#58614f;background:#242a22;color:#d4e5c4}
+
+/* Account and settings use the same quiet graphite and sage palette as the catalog. */
+.provider-region{margin:20px 0;padding:16px 0;border-color:#343b33}
+.provider-region h3{margin:0 0 8px;color:#e5e9e2;font-size:17px}
+.provider-region>.text-button{margin:0 12px 0 0;color:#b8c5b6}
+.provider-grid{gap:9px;margin-top:12px}
+.provider-option,.provider-option.brand-google,.provider-option.brand-microsoft,.provider-option.brand-seznam,.provider-option.brand-apple,.provider-option.brand-facebook,.provider-option.brand-discord,.provider-option.brand-github,.provider-option.brand-mojeid{min-height:92px;padding:12px;border-color:#3a4238;border-radius:10px;background:#171a16;color:#e7ebe4}
+.provider-head{gap:10px}
+.provider-head strong{font-size:14px}
+.provider-badge{width:30px;height:30px;border-radius:7px;background:#222720}
+.provider-icon{width:21px;height:21px}
+.provider-letter{font-size:22px;color:#d7e5cd}
+.provider-id{font-size:16px}
+.provider-pending,.brand-google .provider-pending,.brand-microsoft .provider-pending,.brand-seznam .provider-pending,.brand-apple .provider-pending,.brand-facebook .provider-pending,.brand-discord .provider-pending,.brand-github .provider-pending,.brand-mojeid .provider-pending{color:#aab3a5;opacity:1}
+.provider-option .pill.available{border-color:#58674d;background:#242d20;color:#d4e7c3}
+.provider-option .secondary,.provider-option .brand-google .secondary,.provider-option .brand-microsoft .secondary{border-color:#465142;background:#242a22;color:#e1e9db}
+.registration-auth{border-color:#343b33}
+.registration-auth>span{color:#b5c3ae}
+.registration-provider,.registration-provider.brand-google,.registration-provider.brand-microsoft,.registration-provider.brand-discord{border-color:#424b3d;background:#20251e}
+.registration-provider .provider-badge{background:transparent}
+.registration-provider.brand-discord .provider-icon{filter:none}
+.settings-row{padding:14px 0;border-color:#343b33;color:#dfe5dc}
+.settings-row select{border-color:#465142!important;background:#191d18!important;color:#e5e9e2!important}
+.notice{border-color:#4a5740!important;background:linear-gradient(120deg,#1b211a,#191b18)!important;color:#c5cec0!important}
+.notice strong{color:#e1ead9}
+.page-content{color:#e4e9e1}
+.page-content .muted,.page-content .caption{color:#aab3a5}
+.page-content .row{border-color:#343b33;background:#171a16;color:#c6cec2}
+#account-dialog.account-menu-dialog{border-color:#424b3d;background:#171a16;color:#e7ebe4;box-shadow:0 20px 60px #000b}
+#account-dialog.account-menu-dialog .profile-heading{border-color:#343b33}
+#account-dialog.account-menu-dialog .profile-heading h2{color:#edf0ea}
+#account-dialog.account-menu-dialog .account-menu-actions button{border-color:#3e4739;background:#1e231c;color:#e2e8dd}
+#account-dialog.account-menu-dialog .account-menu-actions button:hover{border-color:#657651;background:#272e23}
+#account-dialog.account-menu-dialog .account-menu-actions .danger{border-color:#55433c;background:#29231f;color:#e8c5b8}
+#account-dialog.account-menu-dialog #account-action-status{color:#aab3a5}
+#account-dialog.account-login-dialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 28px));max-width:460px;max-height:min(90dvh,760px);overflow:auto;padding:26px;border:1px solid #424b3d;border-radius:14px;background:#171a16;color:#e7ebe4;box-shadow:0 24px 80px #000b}
+#account-dialog.account-login-dialog::backdrop{background:#050705d9;backdrop-filter:blur(5px)}
+#account-dialog.account-login-dialog .account-auth>h2{margin:0 42px 6px 0;color:#edf0ea;font-size:22px}
+#account-dialog.account-login-dialog .account-auth>.muted,#account-dialog.account-login-dialog .account-auth>.caption{color:#aab3a5;font-size:12px;line-height:1.55}
+#account-dialog.account-login-dialog .card-providers{margin:12px 0 15px}
+#account-dialog.account-login-dialog .provider-shortcut{border-color:#424b3d;background:#20251e}
+#account-dialog.account-login-dialog .account-auth label{color:#dce4d7}
+#account-dialog.account-login-dialog .remember-session{border-color:#3e4739;background:#191d18}
+#account-dialog.account-login-dialog .account-auth-actions{border-color:#343b33}
+#account-dialog.account-login-dialog .text-button{color:#c6d6b7}
+#account-dialog .close{border-color:#424b3d;background:#20251e;color:#e7ebe4}
+@media(max-width:480px){#account-dialog.account-login-dialog{inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:92dvh;padding:24px 20px max(22px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}}
+
+/* Match the supplied reference: near-black surfaces, quiet gray borders and a single lime accent. */
+:root{--text:#f2f2f2;--muted:#b1b1b1;--line:#393939;--cyan:#76b900;--panel:#141414}
+body{background:#0b0b0b;background-image:none;color:#f2f2f2}
+header>.mode button[aria-pressed=true],.workspace>nav a.active{background:#1b1b1b;color:#f2f2f2;box-shadow:inset 0 -2px #76b900}
+.badge,.pill{border-color:#454545;background:#1a1a1a;color:#c8c8c8}
+.workspace>nav,.panel,.catalog,.quick-panel,.activity-panel,.community-card,.page-content,.portal-download-banner{border-color:#393939;background:#111}
+.workspace>nav a{color:#b8b8b8}
+.workspace>nav a:hover,.quick-action:hover{background:#202020;color:#fff;border-color:#555}
+.catalog .card,.catalog .card:nth-child(n+4),.catalog .card:last-child{border-color:#3a3a3a;background:#151515;box-shadow:none}
+.catalog .card:hover,.catalog .card:focus-visible{border-color:#666;background:#191919;box-shadow:0 8px 22px #0008;transform:translateY(-2px)}
+.catalog .app-icon,.app-detail-icon,.app-detail-facts,.app-detail-current,.app-latest-release,.app-version-detail,.app-version-empty,.app-detail-downloads{border-color:#3a3a3a;background:#171717}
+.catalog .platform,.app-detail-title>.eyebrow,.app-overview-copy>.eyebrow,.app-detail-facts>h3,.app-panel-heading .eyebrow,.catalog-heading .eyebrow,.quick-panel>.eyebrow,.activity-panel>.eyebrow{color:#b7d982}
+.app-card-tags>span,.app-detail-tags span{border-color:#424242;background:#1b1b1b;color:#c7c7c7}
+.app-card-tags>.app-category,.catalog .app-status{border-color:#53643b;background:#20251a;color:#c8e59e}
+.catalog .app-status.pending{border-color:#554e3e;background:#24211a;color:#d9ceaa}
+.app-detail-current strong,.app-text-action,.app-detail-tabs [role=tab][aria-selected=true],.app-detail-tabs [role=tab] span,.activity-more{color:#b9da83}
+.app-detail-tabs [role=tab][aria-selected=true]{border-bottom-color:#76b900}
+.app-detail-tabs [role=tab]:hover,.release-row:hover,.release-row:focus-visible{background:#1b1b1b}
+.app-version-select select,.catalog-search input{border-color:#444;background:#141414;color:#f1f1f1}
+.app-release-count,.version-number{border-color:#4a4a4a;background:#1d1d1d;color:#d6d6d6}
+.app-detail-downloads .app-actions a,.app-detail-downloads .app-actions button,.primary{border-color:#566d37;background:#252d1c;color:#e8f4d8}
+.primary:hover{background:#303c21}
+.secondary,.account-menu-actions button{border-color:#444;background:#1b1b1b;color:#e8e8e8}
+.secondary:hover,.account-menu-actions button:hover,.catalog-heading>.secondary:hover{border-color:#666;background:#242424}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#91ca3b}
+.provider-region{border-color:#393939}
+.provider-option,.provider-option.brand-google,.provider-option.brand-microsoft,.provider-option.brand-seznam,.provider-option.brand-apple,.provider-option.brand-facebook,.provider-option.brand-discord,.provider-option.brand-github,.provider-option.brand-mojeid{border-color:#3d3d3d;background:#151515;color:#efefef}
+.provider-badge{background:#222}
+.provider-letter{color:#e1e1e1}
+.provider-option .pill.available{border-color:#53643b;background:#20251a;color:#d0e7ac}
+.registration-auth{border-color:#393939}
+.registration-provider,.registration-provider.brand-google,.registration-provider.brand-microsoft,.registration-provider.brand-discord{border-color:#444;background:#1b1b1b}
+.settings-row,.provider-region,.registration-auth{border-color:#393939}
+.settings-row select,.page-content input,.page-content textarea,#account-dialog input,#account-dialog textarea,#account-dialog select{border-color:#444!important;background:#141414!important;color:#f1f1f1!important}
+.notice{border-color:#444!important;background:#171717!important;color:#c8c8c8!important}
+.notice strong{color:#eee}
+.page-content .row{border-color:#393939;background:#151515;color:#ccc}
+#account-dialog,#account-dialog.account-profile-dialog,#account-dialog.account-menu-dialog,#account-dialog.account-login-dialog,#release-detail{border-color:#414141;background:#141414;color:#f1f1f1}
+#account-dialog.account-menu-dialog .profile-heading{border-color:#393939}
+#account-dialog.account-menu-dialog .account-menu-actions button{border-color:#414141;background:#1b1b1b;color:#eee}
+#account-dialog.account-menu-dialog .account-menu-actions button:hover{border-color:#666;background:#242424}
+#account-dialog.account-menu-dialog .account-menu-actions .danger{border-color:#55433c;background:#29211f;color:#e8c5b8}
+#account-dialog.account-login-dialog .remember-session{border-color:#3d3d3d;background:#181818}
+#account-dialog.account-login-dialog .provider-shortcut{border-color:#444;background:#1b1b1b}
+#account-dialog .close{border-color:#444;background:#1c1c1c;color:#eee}
+#account-dialog::backdrop,#detail::backdrop,#release-detail::backdrop{background:#050505df}
+#release-detail .release-modal-details{border-color:#393939;background:#111;color:#ccc}
+#release-detail .pill{border-color:#454545;background:#1c1c1c;color:#d0d0d0}
+#account-dialog.account-menu-dialog{inset:62px max(calc((100vw - 1388px)/2),18px) auto auto;width:min(286px,calc(100vw - 28px));max-width:286px;padding:8px;border-radius:8px;background:#141414}
+#account-dialog.account-menu-dialog .profile-heading{gap:10px;padding:9px 10px 12px}
+#account-dialog.account-menu-dialog .account-avatar{width:34px;height:34px;flex-basis:34px}
+#account-dialog.account-menu-dialog .profile-heading h2{margin:0;font-size:14px}
+#account-dialog.account-menu-dialog .profile-heading .caption{margin:3px 0 0;font-size:11px}
+#account-dialog.account-menu-dialog .account-menu-actions{gap:1px;margin:4px 0 0}
+#account-dialog.account-menu-dialog .account-menu-actions button{min-height:39px;padding:9px 10px;border:0;border-radius:5px;font-size:13px;font-weight:500}
+#account-dialog.account-menu-dialog .account-menu-actions button:hover{border:0;background:#252525}
+#account-dialog.account-menu-dialog .account-menu-actions .danger{margin-top:5px;padding-top:12px;border-top:1px solid #393939;border-radius:0;color:#e4e4e4}
+#account-dialog.account-menu-dialog #account-action-status{margin:5px 10px 4px;font-size:10px}
+@media(max-width:480px){#account-dialog.account-menu-dialog{inset:62px 10px auto auto;width:min(286px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 74px);padding:8px;border-radius:8px}}
 @media(max-width:980px){.catalog .apps{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-side{grid-template-columns:repeat(2,minmax(0,1fr))}.app-detail-heading{grid-template-columns:48px minmax(0,1fr) 190px;gap:14px}.app-overview-grid{grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr)}}
 @media(max-width:680px){header{padding:10px 14px}.brand{font-size:22px}.brand img{width:42px;height:42px}header>.mode{order:6}.account-menu-button{margin-left:auto}main{padding:0 12px 20px}.workspace>nav{border-radius:8px}.workspace>nav a{font-size:11px;padding:8px 9px}.dashboard-grid .catalog{padding:18px 14px}.catalog-heading{align-items:flex-start;flex-direction:column}.catalog-heading h2{font-size:22px}.app-catalog-controls{align-items:stretch;flex-direction:column}.app-filters{max-width:100%}.catalog-search{max-width:none;min-width:0}.catalog .apps{grid-template-columns:1fr;gap:9px}.catalog .card,.catalog .card:nth-child(n+4),.catalog .card:last-child{min-height:190px;padding:14px}.dashboard-side{grid-template-columns:1fr}.app-detail-shell{padding:0 16px 18px}.app-detail-heading{grid-template-columns:48px minmax(0,1fr);gap:10px;padding:20px 34px 16px 0}.app-detail-title{grid-column:2;grid-row:1}.app-detail-icon{width:48px;height:48px}.app-detail-current{grid-column:1/-1;grid-row:2}.app-detail-tabs{margin:0 -16px;padding:0 16px}.app-detail-tabs [role=tab]{min-height:42px;padding-inline:10px;font-size:12px}.app-detail-panel{padding-top:16px}.app-overview-grid{grid-template-columns:1fr;gap:14px}.app-detail-facts{padding:14px}.app-latest-release{align-items:flex-start;flex-direction:column}.app-panel-heading{align-items:flex-start;flex-direction:column}.app-version-detail{padding:14px}.app-version-top{flex-direction:column}.app-detail-downloads{padding:12px}#detail{width:calc(100vw - 16px);max-height:92dvh;border-radius:12px}#detail>.close{margin-right:8px}}
 
