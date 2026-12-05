@@ -59,7 +59,7 @@ test('updates page reflects the released YamaView Windows build',()=>{
 test('direct Applications route updates cards even when the home-only release list is absent',async()=>{
   const card={textContent:'old',title:'',setAttribute(){}};
   const modal={querySelector:()=>({addEventListener(){}}),showModal(){}};
-  const context={window:{},document:{querySelector:selector=>selector==='#release-detail'?modal:null,querySelectorAll:selector=>selector.includes('app-yamaconvert')?[card]:[],addEventListener(){}},Intl,fetch:async()=>({ok:true,json:async()=>manifest})};
+  const context={window:{},document:{querySelector:selector=>selector==='#release-detail'?modal:null,querySelectorAll:selector=>selector==='.card.app-convert .app-status'?[card]:[],addEventListener(){}},Intl,fetch:async()=>({ok:true,json:async()=>manifest})};
   vm.runInNewContext(ui,context);
   await context.window.YamaReleaseFeed.render();
   assert.equal(card.textContent,'Android APK 1.0.9 (10007) · Windows 1.0.8 · Web/PWA 1.0.3');

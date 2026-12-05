@@ -29,7 +29,7 @@ test('availability endpoint fails closed for missing, redirected, or wrong-size 
  }finally{global.fetch=saved;}
 });
 
-test('YamaWrite card and detail render the verified download even before metadata loads',()=>{
+test('YamaWrite catalog version and verified detail download remain available before metadata loads',()=>{
  const vm=require('node:vm');
  const app=fs.readFileSync(path.join(__dirname,'../preview/dist/app.js'),'utf8');
  const availability=JSON.parse(fs.readFileSync(path.join(__dirname,'../preview/dist/app-availability.json'),'utf8'));
@@ -38,9 +38,10 @@ test('YamaWrite card and detail render the verified download even before metadat
  const context={document:{querySelector:()=>null},YamaAppLinks:links};
  vm.runInNewContext(source+'\n;globalThis.card=cards(["write"]);',context);
  assert.ok(context.card.includes('Windows 0.9.2'));
- assert.ok(context.card.includes('href="'+url+'"'));
- assert.ok(context.card.includes('Stáhnout pro Windows'));
+ assert.match(context.card,/class="card app-write"/);
  assert.doesNotMatch(context.card,/Připravuje se/);
- assert.ok(links.markup(null,'write').includes(url));
+ const detailLinks=links.markup(null,'write');
+ assert.ok(detailLinks.includes(url));
+ assert.ok(detailLinks.includes('Stáhnout pro Windows 0.9.2'));
  assert.ok(!app.includes('checkYamaWriteDownload'));
 });
