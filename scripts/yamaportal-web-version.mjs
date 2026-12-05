@@ -1,5 +1,5 @@
 function parseVersion(value) {
-  const match = /^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?(?:\\+([0-9A-Za-z.-]+))?$/.exec(value);
+  const match = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$/.exec(value);
   if (!match) return null;
   return {major:Number(match[1]), minor:Number(match[2]), patch:Number(match[3]), prerelease:match[4] || null};
 }
@@ -20,7 +20,7 @@ function compareVersions(left, right) {
     if (aa[i] === undefined) return -1;
     if (bb[i] === undefined) return 1;
     if (aa[i] === bb[i]) continue;
-    const an=/^\\d+$/.test(aa[i]), bn=/^\\d+$/.test(bb[i]);
+    const an=/^\d+$/.test(aa[i]), bn=/^\d+$/.test(bb[i]);
     if (an && bn) return Number(aa[i])-Number(bb[i]);
     if (an !== bn) return an ? -1 : 1;
     return aa[i] < bb[i] ? -1 : 1;
