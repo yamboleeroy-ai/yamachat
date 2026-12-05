@@ -8,10 +8,9 @@
       "version": "0.2.7",
       "title": "Yamaportal 0.2.7",
       "summary": "Vlastník může řídit skutečný přístup a režimy služeb v ověřených serverových rozsazích.",
-      "details": "Přístup je nově serverově vynucován pro komunitní chat a fórum Portalu, herní operace YamaRealms, cloudový registr YamaView a databázové operace i soukromá média YamaChatu. Změny vyžadují čerstvé MFA a jsou auditované. Rozhraní rozlišuje skutečně vynucované a plánované projekty. Společný profil, obnova hesla, bezpečnostní hlášení a existující uživatelská data zůstávají zachované. Projektové role jsou evidenční, dokud je aplikace sama nezapojí; samostatné backendy a přímá peer-to-peer spojení nejsou touto verzí automaticky blokována.",
+      "details": "Přístup je nově serverově vynucován pro komunitní chat a fórum Portalu, herní operace YamaRealms, cloudový registr YamaView a databázové operace i soukromá média YamaChatu. Změny vyžadují čerstvé MFA a jsou auditované. Rozhraní rozlišuje skutečně vynucované a plánované projekty. Společný profil, obnova hesla, bezpečnostní hlášení a existující uživatelská data zůstávají zachované. Projektové role jsou evidenční, dokud je aplikace sama nezapojí; samostatné backendy a přímá peer-to-peer spojení nejsou touto verzí automaticky blokována. Tento záznam se vztahuje pouze k Windows; Web/PWA je na verzi 0.2.8.",
       "releasedAt": "2026-12-05T20:20:06.752Z",
       "platforms": [
-        "Web / PWA",
         "Windows"
       ]
     },
