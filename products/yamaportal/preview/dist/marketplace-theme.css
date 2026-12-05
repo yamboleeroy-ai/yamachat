@@ -388,3 +388,90 @@ header>.account-menu-button:hover,header>.account-menu-button:focus-visible{bord
 @media(max-width:620px){header{flex-wrap:wrap;padding:10px 14px}header>.account-menu-button{order:2;margin-left:auto}header>.mode{order:5;width:100%;margin:0;justify-content:center}}
 #account-dialog.account-menu-dialog>.close{top:7px;right:8px;z-index:3;width:30px;height:30px;padding:0;border-radius:6px;font-size:21px;line-height:1}
 #account-dialog.account-menu-dialog .account-menu-root{padding-top:44px}
+
+
+/* Compact the header and finish the NVIDIA-like graphite theme in administration. */
+header{gap:10px;padding-block:10px}
+.brand{gap:8px;font-size:22px;letter-spacing:-.45px}
+.brand img{width:40px;height:40px}
+header>.mode{gap:2px;padding:3px}
+header>.mode button{min-height:34px;padding:6px 12px;font-size:12px}
+header>.account-menu-button{min-height:38px;padding:5px 10px;font-size:12px}
+header>.account-menu-button .account-avatar{width:28px;height:28px;flex-basis:28px}
+.workspace>nav{flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.workspace>nav a{flex:0 0 auto;min-height:36px;padding:7px 11px;white-space:nowrap}
+
+.owner-admin .admin-content,.owner-admin .admin-section,.owner-admin .admin-control-overview,
+.owner-admin .admin-stats .admin-stat,.owner-admin .admin-control-metrics .admin-stat,
+.owner-admin .admin-ecosystem-card,.owner-admin .admin-users li,
+.owner-admin .admin-user-card .admin-role-editor,.owner-admin .admin-role-editor,
+.owner-admin .admin-user-storage,.owner-admin .admin-host-server,
+.owner-admin .admin-table-wrap,.owner-admin [data-storage-content]>*,
+.owner-admin [data-registry-list]>* ,.owner-admin [data-registry-editor]>* ,
+.owner-admin [data-registry-audit]>* ,.owner-admin [data-role-audit-content]>* ,
+.owner-admin [data-user-audit-content]>*{
+  border-color:#393939!important;background:#141414!important;background-image:none!important;color:#dedede!important;box-shadow:none!important
+}
+.admin-control-overview,.admin-control-metrics .admin-stat,.admin-ecosystem-card{
+  border-color:#393939!important;background:#141414!important;background-image:none!important;color:#dedede!important;box-shadow:none!important
+}
+.owner-admin .admin-stat strong,.owner-admin .admin-user-identity strong,
+.owner-admin .admin-user-storage strong,.owner-admin .admin-section h3,
+.admin-control-overview .admin-stat strong,.admin-control-overview .admin-ecosystem-card strong{color:#f0f0f0!important}
+.owner-admin .admin-state,.owner-admin .admin-source-label,.owner-admin .admin-user-controls label,
+.owner-admin .admin-user-card .admin-role-editor summary,.admin-control-overview .admin-source-label{color:#ccc!important}
+.owner-admin .admin-user-controls input,.owner-admin .admin-user-controls select,
+.owner-admin .admin-user-card .admin-role-editor select,.owner-admin .admin-user-card .admin-role-editor input[type=text],
+.owner-admin .admin-ban-duration select,.owner-admin [data-admin-broadcast] input,
+.owner-admin [data-admin-broadcast] textarea,.owner-admin [data-admin-broadcast] select{
+  border-color:#444!important;background:#101010!important;color:#eee!important;box-shadow:none!important
+}
+.owner-admin .admin-user-avatar{border:1px solid #484848;background:#252525!important;color:#eee!important}
+.owner-admin .admin-user-identity span,.owner-admin .admin-user-meta small,.owner-admin .admin-user-meta code,
+.owner-admin .admin-user-storage small,.owner-admin .admin-user-storage span,.owner-admin .admin-host-server small{color:#bdbdbd!important}
+.owner-admin .admin-user-meta,.owner-admin .admin-control-footnote,.owner-admin .admin-table th,.owner-admin .admin-table td{border-color:#393939!important}
+.owner-admin .admin-user-status{border-color:#53643b!important;background:#20251a!important;color:#c8e59e!important}
+.owner-admin .admin-user-status.is-suspended,.owner-admin .admin-user-card.is-suspended{border-color:#70404a!important;background:#171415!important;color:#e3a8ae!important}
+.owner-admin .admin-user-storage progress,.owner-admin .admin-user-storage progress::-webkit-progress-bar{background:#303030!important;accent-color:#76b900!important}
+.owner-admin .admin-user-storage progress::-webkit-progress-value,.owner-admin .admin-user-storage progress::-moz-progress-bar{background:#76b900!important}
+.owner-admin .admin-user-storage.unavailable{border-color:#5a503b!important;background:#1a1915!important}
+.owner-admin .admin-user-storage.unavailable strong{color:#d3c08f!important}
+.owner-admin .admin-ecosystem-card.is-connected,.admin-control-overview .admin-ecosystem-card.is-connected{border-left-color:#76b900!important}
+.owner-admin .admin-ecosystem-card.is-partial,.admin-control-overview .admin-ecosystem-card.is-partial{border-left-color:#8c8059!important}
+.owner-admin .admin-ecosystem-card.is-unavailable,.admin-control-overview .admin-ecosystem-card.is-unavailable{border-left-color:#555!important}
+.owner-admin .admin-connection-state,.owner-admin .admin-ecosystem-card.is-connected .admin-connection-state,
+.owner-admin .admin-ecosystem-card.is-partial .admin-connection-state,.owner-admin .admin-ecosystem-card.is-unavailable .admin-connection-state,
+.admin-control-overview .admin-connection-state,.admin-control-overview .admin-ecosystem-card.is-connected .admin-connection-state,
+.admin-control-overview .admin-ecosystem-card.is-partial .admin-connection-state,
+.admin-control-overview .admin-ecosystem-card.is-unavailable .admin-connection-state{color:#c4c4c4!important}
+.owner-admin [data-admin-broadcast] .admin-confirm{color:#ccc!important}
+.owner-admin [data-admin-broadcast] .admin-confirm input{accent-color:#76b900!important}
+.owner-admin .admin-table code{color:#c8c8c8!important}
+
+@media(max-width:780px){
+  header{gap:8px;padding:9px 14px}
+  .brand{gap:7px;font-size:20px}
+  .brand img{width:36px;height:36px}
+  header>.account-menu-button{min-height:36px;padding:4px 8px}
+  header>.account-menu-button .account-avatar{width:26px;height:26px;flex-basis:26px}
+  .workspace>nav{gap:2px;padding:4px}
+  .workspace>nav a{min-height:34px;padding:6px 9px;font-size:12px}
+}
+@media(max-width:620px){
+  header{gap:6px 8px;padding:8px 12px}
+  .brand{font-size:19px;gap:6px}
+  .brand img{width:34px;height:34px}
+  header .badge{display:inline-flex;padding:3px 7px;font-size:10px}
+  header>.account-menu-button{max-width:145px;margin-left:auto;padding:4px 7px;font-size:11px}
+  header>.mode{order:5;width:100%;margin:0;padding:2px;justify-content:center}
+  header>.mode button{flex:0 1 auto;min-height:31px;padding:5px 12px;font-size:11px;white-space:nowrap}
+  main{padding:0 12px 18px}
+  .workspace{gap:9px}
+  .workspace>nav{margin-bottom:0;border-radius:8px}
+  .workspace>nav a{flex:0 0 auto;min-height:32px;padding:5px 9px;font-size:11px}
+  .admin-stats{gap:8px;margin:12px 0}
+  .admin-stat,.admin-section{padding:14px;border-radius:10px}
+  .admin-section{margin:10px 0}
+  .admin-control-metrics{gap:8px;margin:12px 0}
+  .admin-users ul{gap:9px}
+}
