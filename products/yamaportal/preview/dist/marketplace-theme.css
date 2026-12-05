@@ -710,4 +710,7 @@ footer b{color:#edf0eb}
 .app-detail-facts dl>div{border-color:#343b31}
 .app-detail-facts dt{color:#a8b09f}
 .app-detail-facts dd{color:#e1e6dc}
+#page .yh-panel #yh-status{color:#c8b876}
+#page .yh-panel .yh-overview-buttons>button.primary{border-color:#8cc52f;background:#76b900;color:#11150b}
+#page .yh-panel .yh-overview-buttons>button.primary:hover{background:#87c900}
 
