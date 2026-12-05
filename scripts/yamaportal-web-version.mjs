@@ -12,7 +12,7 @@ export function resolveYamaportalWebVersion(feed) {
   const latest = candidates[0];
   if (!latest || !Number.isFinite(Date.parse(latest.releasedAt))
     || typeof latest.version !== 'string'
-    || !/^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(latest.version)) {
+    || !/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(latest.version)) {
     throw new Error('Latest Yamaportal Web/PWA release is missing a valid version.');
   }
 
