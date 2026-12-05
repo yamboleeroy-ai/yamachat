@@ -61,7 +61,7 @@ test('production Pages deployment is limited to verified release feed and explic
   assert.match(push,/release-feed\.json/);
   // Existing web-only hotfix exceptions are explicitly allowlisted; no broad path trigger.
   const paths=[...push.matchAll(/^\s*-\s*'([^']+)'/gm)].map(item=>item[1]);
-  assert.deepEqual(paths.sort(),['release-feed.json','products/yamaportal/preview/dist/yamahost-ui.js','products/yamaportal/preview/dist/app.js'].sort());
+  assert.deepEqual(paths.sort(),['release-feed.json','products/yamaportal/preview/dist/yamahost-ui.js','products/yamaportal/preview/dist/app.js','scripts/prepare-cloudflare-pages.mjs','scripts/yamaportal-web-version.mjs'].sort());
   assert.ok(releaseWorkflow.includes('git commit -m \"Record Yamaportal $VERSION release\"'));
   assert.ok(!releaseWorkflow.includes('[skip ci]'));
   assert.ok(releaseWorkflow.includes('actions: write'));
