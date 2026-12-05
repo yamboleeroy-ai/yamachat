@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamaportal:v0.2.7",
+      "app": "yamaportal",
+      "kind": "update",
+      "version": "0.2.7",
+      "title": "Yamaportal 0.2.7",
+      "summary": "Vlastník může řídit skutečný přístup a režimy služeb v ověřených serverových rozsazích.",
+      "details": "Přístup je nově serverově vynucován pro komunitní chat a fórum Portalu, herní operace YamaRealms, cloudový registr YamaView a databázové operace i soukromá média YamaChatu. Změny vyžadují čerstvé MFA a jsou auditované. Rozhraní rozlišuje skutečně vynucované a plánované projekty. Společný profil, obnova hesla, bezpečnostní hlášení a existující uživatelská data zůstávají zachované. Projektové role jsou evidenční, dokud je aplikace sama nezapojí; samostatné backendy a přímá peer-to-peer spojení nejsou touto verzí automaticky blokována.",
+      "releasedAt": "2026-12-05T20:20:06.752Z",
+      "platforms": [
+        "Web / PWA",
+        "Windows"
+      ]
+    },
+    {
       "id": "yamaportal:v0.2.8",
       "app": "yamaportal",
       "kind": "update",
@@ -24,20 +38,6 @@
       "details": "Windows 10/11 x64. Překlad a OCR probíhají místně. Volitelná kontrola aktualizací při spuštění, instalaci aktualizace potvrzuje uživatel. Viditelnost nad exkluzivním fullscreenem závisí na aplikaci. Instalační soubor a manifest byly ověřeny podle velikosti a SHA-256; instalátor není digitálně podepsán. Samostatný praktický Windows test a úplné licenční ověření nejsou potvrzeny.",
       "releasedAt": "2026-12-03T19:22:00.321Z",
       "platforms": [
-        "Windows"
-      ]
-    },
-    {
-      "id": "yamaportal:v0.2.7",
-      "app": "yamaportal",
-      "kind": "update",
-      "version": "0.2.7",
-      "title": "Yamaportal 0.2.7",
-      "summary": "Vlastník může řídit skutečný přístup a režimy služeb v ověřených serverových rozsazích.",
-      "details": "Přístup je nově serverově vynucován pro komunitní chat a fórum Portalu, herní operace YamaRealms, cloudový registr YamaView a databázové operace i soukromá média YamaChatu. Změny vyžadují čerstvé MFA a jsou auditované. Rozhraní rozlišuje skutečně vynucované a plánované projekty. Společný profil, obnova hesla, bezpečnostní hlášení a existující uživatelská data zůstávají zachované. Projektové role jsou evidenční, dokud je aplikace sama nezapojí; samostatné backendy a přímá peer-to-peer spojení nejsou touto verzí automaticky blokována.",
-      "releasedAt": "2026-12-03T10:51:22.776Z",
-      "platforms": [
-        "Web / PWA",
         "Windows"
       ]
     },
