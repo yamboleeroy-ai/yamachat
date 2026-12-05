@@ -375,3 +375,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
 #account-dialog.account-menu-expanded .account-menu-submenu button:hover,#account-dialog.account-menu-expanded .account-menu-submenu button:focus-visible{background:#292929!important;box-shadow:inset 2px 0 #76b900;outline:none}
 @media(max-width:600px){#account-dialog.account-menu-expanded{grid-template-columns:minmax(0,1fr);width:min(286px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 74px);overflow:auto}#account-dialog.account-menu-expanded .account-menu-submenu{grid-column:1;grid-row:2;padding:7px 4px 4px;border-top:1px solid #393939;border-right:0}#account-dialog.account-menu-expanded .account-menu-root{grid-column:1;grid-row:1}#account-dialog.account-menu-dialog .close{z-index:2}}
 @media(prefers-reduced-motion:reduce){#account-dialog.account-menu-dialog .account-menu-chevron{transition:none}}
+
+/* NVIDIA-like header alignment: profile at the edge, with its menu anchored to the trigger. */
+header{position:relative;max-width:none;padding:14px max(calc((100vw - 1388px)/2),18px);border-bottom:1px solid #2e2e2e;background:#0b0b0b}
+header>.mode{order:3;margin-left:auto;flex:0 0 auto;border-color:#393939;background:#111}
+header>.mode button{color:#bdbdbd}
+header>.mode button[aria-pressed=true]{border-radius:6px;background:#202020;color:#f2f2f2;box-shadow:inset 0 -2px #76b900}
+header>.account-menu-button{order:4;flex:0 1 auto;margin-left:10px;border-color:#414141;background:#141414;color:#eee}
+header>.account-menu-button:hover,header>.account-menu-button:focus-visible{border-color:#666;background:#242424;color:#fff}
+#account-dialog.account-menu-dialog{inset:var(--account-menu-top,62px) var(--account-menu-right,18px) auto auto}
+@media(min-width:621px) and (max-width:780px){header{flex-wrap:nowrap;gap:8px;padding:10px 14px}.brand{min-width:0;gap:6px;font-size:20px}.brand img{width:38px;height:38px}.badge{flex:0 0 auto;padding:3px 8px}header>.mode{width:auto;min-width:0;margin-left:auto;padding:3px}.mode button{padding:6px 9px;white-space:nowrap}header>.account-menu-button{min-width:0;max-width:160px;margin-left:2px;padding:7px 9px}}
+@media(max-width:620px){header{flex-wrap:wrap;padding:10px 14px}header>.account-menu-button{order:2;margin-left:auto}header>.mode{order:5;width:100%;margin:0;justify-content:center}}
