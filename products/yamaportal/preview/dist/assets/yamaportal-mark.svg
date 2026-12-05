@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="10" y1="8" x2="55" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#a9e85b"/><stop offset=".38" stop-color="#53d9ce"/><stop offset=".72" stop-color="#5e9dff"/><stop offset="1" stop-color="#a879ff"/></linearGradient>
+    <linearGradient id="y" x1="19" y1="20" x2="45" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#d5ff82"/><stop offset=".5" stop-color="#6ae6df"/><stop offset="1" stop-color="#bf91ff"/></linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 17 -17 0 32 31)" gradientUnits="userSpaceOnUse"><stop stop-color="#a8d85c" stop-opacity=".2"/><stop offset="1" stop-color="#a8d85c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="17" fill="#111610" stroke="#343d2c" stroke-width="1.5"/>
+  <path d="M15 17.5 31.8 9l17.1 8.5 7 14.4-7 14.2-17.1 8.8L15 46.1 8.2 31.9 15 17.5Z" stroke="url(#edge)" stroke-width="2" opacity=".92"/>
+  <ellipse cx="32" cy="32" rx="21" ry="13.5" transform="rotate(-35 32 32)" stroke="#67d9d2" stroke-opacity=".7" stroke-width="1.4"/>
+  <ellipse cx="32" cy="32" rx="21" ry="13.5" transform="rotate(35 32 32)" stroke="#a879ff" stroke-opacity=".7" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="16" fill="url(#core)"/>
+  <path d="m21 22 11 11 11-11M32 33v13" stroke="url(#y)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50.5" cy="14" r="3" fill="#b7eb5f" stroke="#111610" stroke-width="2"/>
+</svg>

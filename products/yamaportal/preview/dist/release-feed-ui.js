@@ -15,9 +15,10 @@
     return [...latest].map(([platform,version])=>`${platform} ${version}`).join(' · ');
   }
   function updateCardVersions(releases){
+    const cardIds={yamachat:'chat',yamasearch:'search',yamahelp:'help',yamaview:'view',yamaconvert:'convert',yamawrite:'write',yamahost:'yamahost-launcher',yamatranslate:'yamatranslate'};
     for(const app of Object.keys(names)){
       const summary=versionSummary(app,releases);if(!summary)continue;
-      document.querySelectorAll(`.card.app-${app} .app-status`).forEach(status=>{status.textContent=summary;status.title=`Poslední ověřené verze podle platformy: ${summary}`;status.setAttribute('aria-label',`Vydané verze: ${summary}`);});
+      document.querySelectorAll(`.card.app-${cardIds[app]||app} .app-status`).forEach(status=>{status.textContent=summary;status.title=`Poslední ověřené verze podle platformy: ${summary}`;status.setAttribute('aria-label',`Vydané verze: ${summary}`);});
     }
   }
   const date=value=>new Intl.DateTimeFormat('cs-CZ',{dateStyle:'medium'}).format(new Date(value));
