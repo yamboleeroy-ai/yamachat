@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const {pathToFileURL}=require('node:url');
 
 const root=path.join(__dirname,'..','..','..');
 const product=path.join(root,'products','yamaportal');
@@ -26,6 +27,14 @@ test('Yamaportal release version has one package source and complete release not
   assert.match(releaseWorkflow,/release-notes\/v\$\(\$package\.version\)\.json/);
 });
 
+
+test('Web/PWA version follows its release feed while Windows remains independently versioned',async()=>{
+  const {resolveYamaportalWebVersion}=await import(pathToFileURL(path.join(root,'scripts','yamaportal-web-version.mjs')).href);
+  const feed=JSON.parse(fs.readFileSync(path.join(root,'release-feed.json'),'utf8'));
+  assert.equal(pkg.version,'0.2.7');
+  assert.equal(resolveYamaportalWebVersion(feed),'0.2.8');
+});
+
 test('Windows release names and latest manifest use the package version and publish notes',()=>{
   assert.match(releaseWorkflow,/outputs:[\s\S]*version: \$\{\{ steps\.portal-version\.outputs\.version \}\}/);
   assert.match(releaseWorkflow,/Yamaportal-\$kind-\$VERSION-x64\.exe/);
@@ -37,12 +46,14 @@ test('Windows release names and latest manifest use the package version and publ
   assert.doesNotMatch(releaseWorkflow,/"version":"0\.2\.0"/);
 });
 
-test('Pages release verification follows the current package version',()=>{
-  assert.match(pagesWorkflow,/portalVersion=JSON\.parse\(fs\.readFileSync\('products\/yamaportal\/package\.json'/);
-  assert.match(pagesWorkflow,/yamaportal:v\$\{portalVersion\}/);
-  assert.match(pagesWorkflow,/portal-version\.json/);
-  assert.doesNotMatch(pagesWorkflow,/yamaportal:v0\.2\.0/);
-  assert.match(pagesBuilder,/product:'Yamaportal',version:portalPackage\.version/);
+test('Pages release verification follows the published Web/PWA version independently of Windows',()=>{
+  assert.ok(pagesWorkflow.includes('matchingWebRelease=feed.releases.find'));
+  assert.ok(pagesWorkflow.includes('matchingWebRelease.platforms.includes'));
+  assert.ok(pagesWorkflow.includes('portal-version.json'));
+  assert.equal(pagesWorkflow.includes("portalVersion=JSON.parse(fs.readFileSync('products/yamaportal/package.json'"),false);
+  assert.ok(pagesBuilder.includes('resolveYamaportalWebVersion(releaseFeed)'));
+  assert.equal(pagesBuilder.includes('version:portalPackage.version'),false);
+  assert.ok(pagesWorkflow.includes('web-dist/portal-version.json'));
 });
 
 test('production Pages deployment is limited to verified release feed and explicit existing web hotfix paths',()=>{
@@ -50,7 +61,7 @@ test('production Pages deployment is limited to verified release feed and explic
   assert.match(push,/release-feed\.json/);
   // Existing web-only hotfix exceptions are explicitly allowlisted; no broad path trigger.
   const paths=[...push.matchAll(/^\s*-\s*'([^']+)'/gm)].map(item=>item[1]);
-  assert.deepEqual(paths.sort(),['release-feed.json','products/yamaportal/preview/dist/yamahost-ui.js','products/yamaportal/preview/dist/app.js'].sort());
+  assert.deepEqual(paths.sort(),['release-feed.json','products/yamaportal/preview/dist/yamahost-ui.js','products/yamaportal/preview/dist/app.js','scripts/prepare-cloudflare-pages.mjs','scripts/yamaportal-web-version.mjs'].sort());
   assert.ok(releaseWorkflow.includes('git commit -m \"Record Yamaportal $VERSION release\"'));
   assert.ok(!releaseWorkflow.includes('[skip ci]'));
   assert.ok(releaseWorkflow.includes('actions: write'));

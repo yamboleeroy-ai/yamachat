@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {withAuthProfileResilience} from './auth-profile-resilience.mjs';
+import {resolveYamaportalWebVersion} from './yamaportal-web-version.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'web-dist');
@@ -112,12 +113,16 @@ portalChatHtml=portalChatHtml
   .replace(/\.yc-yamahelp-login\{[\s\S]*?(?=\.yc-platform-back\{)/,'')
   .replace(/,\.yc-yamahelp-login-grid\{grid-template-columns:1fr\}/g,'');
 fs.writeFileSync(portalChat,portalChatHtml);
-const portalPackage=JSON.parse(fs.readFileSync(path.join(root,'products/yamaportal/package.json'),'utf8'));
-if(!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(portalPackage.version))throw new Error('Yamaportal package version is invalid.');
-fs.writeFileSync(path.join(dist,'portal-version.json'),JSON.stringify({schemaVersion:1,product:'Yamaportal',version:portalPackage.version},null,2)+'\n');
+// Web/PWA and Windows can have different release versions. The package.json
+// version belongs to the Windows desktop package; the public web version comes
+// from the newest explicitly published Yamaportal Web/PWA feed entry.
+const releaseFeed=JSON.parse(fs.readFileSync(path.join(root,'release-feed.json'),'utf8'));
+const webVersion=resolveYamaportalWebVersion(releaseFeed);
+fs.writeFileSync(path.join(dist,'portal-version.json'),JSON.stringify({schemaVersion:1,product:'Yamaportal',version:webVersion},null,2)+'\n');
 // The Portal bundle carries an empty preview feed. Keep the verified root
 // release history for production instead of overwriting it with that preview.
 fs.copyFileSync(path.join(root,'release-feed.json'),path.join(dist,'release-feed.json'));
+
 // Pages already serves .html documents at their clean path. A 302 back to the
 // .html URL would conflict with that canonical redirect and form a loop.
 fs.writeFileSync(path.join(dist,'_redirects'),'');
