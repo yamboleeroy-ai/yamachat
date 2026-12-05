@@ -31,7 +31,11 @@ test('Yamaportal release version has one package source and complete release not
 test('Web/PWA version follows its release feed while Windows remains independently versioned',async()=>{
   const {resolveYamaportalWebVersion}=await import(pathToFileURL(path.join(root,'scripts','yamaportal-web-version.mjs')).href);
   const feed=JSON.parse(fs.readFileSync(path.join(root,'release-feed.json'),'utf8'));
+  const webRelease=feed.releases.find(item=>item.id==='yamaportal:v0.2.8');
+  const windowsRelease=feed.releases.find(item=>item.id==='yamaportal:v0.2.7');
   assert.equal(pkg.version,'0.2.7');
+  assert.deepEqual(webRelease.platforms,['Web / PWA']);
+  assert.deepEqual(windowsRelease.platforms,['Windows']);
   assert.equal(resolveYamaportalWebVersion(feed),'0.2.8');
 });
 
