@@ -5,9 +5,7 @@ import QRCode from 'npm:qrcode@1.5.4'
 const ACCOUNT_IBAN = 'CZ3420100000002700849629'
 const allowedOrigin = (origin: string) => {
   if (!origin) return false
-  // Electron/file:// and sandboxed PWA shells report the opaque `null` origin.
-  // This public endpoint still validates owner actions and rate-limits creation.
-  if (origin === 'null') return true
+  // Opaque origins cannot be tied to a trusted deployment, so reject them.
   try {
     const url = new URL(origin)
     return url.protocol === 'https:' && ['yamachat.eu', 'www.yamachat.eu', 'yamaportal-redesign-preview.yamachat.pages.dev'].includes(url.hostname)

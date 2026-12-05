@@ -14,6 +14,7 @@ const html=fs.readFileSync(path.join(product,'preview','dist','index.html'),'utf
 const releaseWorkflow=fs.readFileSync(path.join(root,'.github','workflows','yamaportal-release.yml'),'utf8');
 const pagesWorkflow=fs.readFileSync(path.join(root,'.github','workflows','yamaportal-pages-production.yml'),'utf8');
 const pagesBuilder=fs.readFileSync(path.join(root,'scripts','prepare-cloudflare-pages.mjs'),'utf8');
+const donationsFunction=fs.readFileSync(path.join(root,'supabase','functions','yama-donations','index.ts'),'utf8');
 
 test('Yamaportal release version has one package source and complete release notes',()=>{
   assert.match(pkg.version,/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/);
@@ -54,6 +55,15 @@ test('production Pages deployment is limited to verified release feed and explic
   assert.ok(!releaseWorkflow.includes('[skip ci]'));
   assert.ok(releaseWorkflow.includes('actions: write'));
   assert.ok(releaseWorkflow.includes('/actions/workflows/yamaportal-pages-production.yml/dispatches'));
+});
+
+test('donation endpoint rejects opaque origins and keeps Fio access server-side',()=>{
+  assert.match(donationsFunction,/yamachat\\.eu/);
+  assert.match(donationsFunction,/www\\.yamachat\\.eu/);
+  assert.doesNotMatch(donationsFunction,/origin === ['"]null['"]\\) return true/);
+  assert.doesNotMatch(donationsFunction,/Access-Control-Allow-Origin['"]\\s*:\\s*['"]\\*['"]/);
+  assert.match(donationsFunction,/Deno\\.env\\.get\\('FIO_API_TOKEN'\\)/);
+  assert.doesNotMatch(app+links+html,/FIO_API_TOKEN|fioapi\\.fio\\.cz/);
 });
 
 test('Yamaportal is listed with working web, PWA and current download routes',()=>{
