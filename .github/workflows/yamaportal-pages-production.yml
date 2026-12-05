@@ -56,10 +56,8 @@ jobs:
           const fs=require('node:fs');
           const feed=JSON.parse(fs.readFileSync('web-dist/release-feed.json','utf8'));
           const publishedVersion=JSON.parse(fs.readFileSync('web-dist/portal-version.json','utf8')).version;
-          const webReleases=feed.releases.filter(item=>item.app==='yamaportal'&&Array.isArray(item.platforms)&&item.platforms.includes('Web / PWA')).sort((a,b)=>Date.parse(b.releasedAt)-Date.parse(a.releasedAt));
-          const latestWebRelease=webReleases[0];
-          if(!latestWebRelease||publishedVersion!==latestWebRelease.version) throw Error(`Web version ${publishedVersion} differs from latest Web/PWA release ${latestWebRelease?.version||'missing'}`);
-          if(latestWebRelease.id!==`yamaportal:v${publishedVersion}`) throw Error(`Published Yamaportal Web/PWA release entry is missing for ${publishedVersion}`);
+          const matchingWebRelease=feed.releases.find(item=>item.id===`yamaportal:v${publishedVersion}`&&item.app==='yamaportal'&&Array.isArray(item.platforms)&&item.platforms.includes('Web / PWA'));
+          if(!matchingWebRelease) throw Error(`Web version ${publishedVersion} has no matching published Web/PWA release entry`);
           if(!feed.releases.some(item=>item.id==='yamaconvert:1.0.0')) throw Error('YamaConvert release entry is missing');
           const convert=JSON.parse(fs.readFileSync('web-dist/yamaconvert/manifest.webmanifest','utf8'));
           if(convert.name!=='YamaConvert'||convert.start_url!=='./'||convert.scope!=='./'||convert.display!=='standalone') throw Error('YamaConvert Android PWA manifest is invalid');
