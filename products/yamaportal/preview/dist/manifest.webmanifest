@@ -7,8 +7,8 @@
   "start_url": "./#domu",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#030a17",
-  "theme_color": "#050c1b",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
   "icons": [
     {
       "purpose": "any",

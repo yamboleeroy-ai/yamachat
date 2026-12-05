@@ -1,5 +1,9 @@
 # Yamachat Third-Party Notices
 
+## Donation QR generation
+
+The Yamaportal Fio donation Edge Function imports `qrcode` version 1.5.4 from npm to generate QR payment images on the server. `qrcode` is distributed under the MIT License. Its source and license are available at https://github.com/soldair/node-qrcode/blob/v1.5.4/license.
+
 Yamachat is proprietary software, but it incorporates, bundles, builds with or
 depends on third-party software. Those components remain subject to their own
 licences and terms.
