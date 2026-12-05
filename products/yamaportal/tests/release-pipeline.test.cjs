@@ -58,12 +58,13 @@ test('production Pages deployment is limited to verified release feed and explic
 });
 
 test('donation endpoint rejects opaque origins and keeps Fio access server-side',()=>{
-  assert.match(donationsFunction,/yamachat\\.eu/);
-  assert.match(donationsFunction,/www\\.yamachat\\.eu/);
-  assert.doesNotMatch(donationsFunction,/origin === ['"]null['"]\\) return true/);
-  assert.doesNotMatch(donationsFunction,/Access-Control-Allow-Origin['"]\\s*:\\s*['"]\\*['"]/);
-  assert.match(donationsFunction,/Deno\\.env\\.get\\('FIO_API_TOKEN'\\)/);
-  assert.doesNotMatch(app+links+html,/FIO_API_TOKEN|fioapi\\.fio\\.cz/);
+  assert.ok(donationsFunction.includes("'yamachat.eu'"));
+  assert.ok(donationsFunction.includes("'www.yamachat.eu'"));
+  assert.equal(donationsFunction.includes("if (origin === 'null') return true"),false);
+  assert.equal(donationsFunction.includes("'Access-Control-Allow-Origin': '*'"),false);
+  assert.ok(donationsFunction.includes("Deno.env.get('FIO_API_TOKEN')"));
+  assert.equal((app+links+html).includes('FIO_API_TOKEN'),false);
+  assert.equal((app+links+html).includes('fioapi.fio.cz'),false);
 });
 
 test('Yamaportal is listed with working web, PWA and current download routes',()=>{
