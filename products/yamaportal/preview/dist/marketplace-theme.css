@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 16141)
-Total output lines: 671
+Warning: truncated output (original token count: 16458)
+Total output lines: 687
 
 :root{color-scheme:dark;--text:#e9ede8;--muted:#a9b0a7;--line:#3a4139;--cyan:#b8c5b6;--panel:#151815}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
@@ -288,7 +288,59 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 .primary:hover,.secondary:hover,.quick-action:hover,.yh-open-server:hover,.yh-overview-buttons button:hover,
 .yh-overview-help button:hover,.app-detail-downloads .app-actions a:hover,.app-detail-downloads .app-actions button:hover,
-#account-dialog .primary:hover,#account-dialog .password-row button:hover{border-color:#666!impo…2141 tokens truncated…rgin:0}
+#account-dialog .primary:hover,#account-dialog .password-row button:hover{border-color:#666!important;background:#292929!important;color:#fff!important}
+.primary{font-weight:700}
+.quick-action{border-radius:8px}
+.quick-action .quick-icon,.yh-action-icon,.community-symbol,.community-icon{background:#1b1b1b!important;border-color:#4a4a4a!important;color:#d8d8d8!important}
+.quick-panel,.activity-panel,.community-card,.portal-download-banner,.activity-empty,.community-form,.community-empty,
+.yh-server-card,.yh-join-card,.yh-command-panel,.yh-storage-card,.yh-guide-step,.yh-action-group,
+.yh-launcher-setup #yh-launcher-actions,.yh-launcher-setup #yh-controls,.yh-overview-group,.yh-overview-help,
+.yh-action-group--people,.yh-action-group--danger,.yh-recovery-notice,.yh-load-error,.yh-launch-error,
+.yh-guide-error,.yh-storage-alert,.yp-server,.admin-ecosystem-card{
+  border-color:#393939!important;background:#141414!important;color:#dedede!important;box-shadow:none!important
+}
+.yh-overview-group h3,.yh-overview-help h3,.yh-action-group h3,.yh-action-group--people h3,
+.yh-join-label,.yh-storage-heading strong,.yh-launcher-setup .yh-setup-step-heading,
+.activity-panel>.eyebrow,.quick-panel>.eyebrow{color:#d0d0d0!important}
+.yh-join-code,.yh-join-help,.yh-server-card p,.yh-action-group--people .yh-action-icon,
+.yh-action-icon,.yh-guide-icon,.yh-guide-number,.yh-guide-step summary,.yh-guide-step.done .yh-guide-status,
+.yh-storage-total b,.yh-storage-card li a,.yh-recovery-icon,.yh-recovery-notice h3,.yh-recovery-notice .caption,
+.yh-overview-buttons [data-yh="accept"],.yh-launcher-connected,.yp-server-online,.yp-server-arrow,.yp-server-address{
+  color:#d5d5d5!important
+}
+.yh-guide-number,.yh-guide-step.done .yh-guide-number,.yh-action-icon,.yh-storage-card progress::-webkit-progress-value,
+.yh-storage-card progress::-moz-progress-bar{border-color:#4a4a4a!important;background:#252525!important;color:#e3e3e3!important}
+.yh-server-card,.yh-join-card,.yh-overview-group,.yh-action-group,.yh-launcher-setup #yh-controls{background-image:none!important}
+.yh-action-group--people,.yh-action-group--danger,.yh-overview-help,.yh-launcher-setup #yh-controls{border-color:#393939!important}
+.yh-launcher-connected,#yh-launcher-actions .yh-launcher-connected{border-color:#4a4a4a!important;background:#202020!important;color:#ddd!important}
+.yh-load-error,.yh-launch-error,.yh-guide-error,.yh-storage-alert,.yh-recovery-notice{border-color:#4a4a4a!important;background:#191919!important;color:#d5d5d5!important}
+.community-card>p,.community-form label,.community-back,.yh-server-card p,.yh-storage-heading span,.yh-storage-summary,
+.yh-storage-total>span,.yh-guide-step p,.yh-guide-step .yh-guide-status,.yp-server-meta,.yp-server-title small{color:#bdbdbd!important}
+.community-form input,.community-form textarea,.yh-storage-card select,.yh-storage-card input,#yh-dialog input,#yh-dialog select,
+.yh-launcher-setup #yh-controls>select,.yh-panel select,#account-dialog input,#account-dialog textarea,#account-dialog select{
+  border-color:#444!important;background:#111!important;color:#f1f1f1!important
+}
+.account-auth-actions,#account-dialog .remember-session,.card-providers .provider-shortcut{border-color:#393939!important;background:#171717!important;color:#ddd!important}
+.account-auth-actions .text-button,#account-dialog .text-button{color:#d0d0d0!important}
+.account-page input,.account-page textarea,#account-dialog input,#account-dialog textarea,#account-dialog select{border-color:#444!important;background:#111!important;color:#f1f1f1!important}
+.password-row button{border-color:#444!important;background:#1b1b1b!important;color:#ededed!important}
+input[type=checkbox],input[type=radio],progress{accent-color:#a7a7a7!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+.catalog-search input:focus,.community-form input:focus,.community-form textarea:focus{
+  outline-color:#777!important;border-color:#777!important
+}
+.activity-empty{border-style:solid}
+.activity-empty>span{color:#c4c4c4}
+.community-symbol{font-size:23px}
+.yh-st…458 tokens truncated…late-columns:repeat(2,minmax(0,1fr))}.app-detail-heading{grid-template-columns:48px minmax(0,1fr) 190px;gap:14px}.app-overview-grid{grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr)}}
+@media(max-width:680px){header{padding:10px 14px}.brand{font-size:22px}.brand img{width:42px;height:42px}header>.mode{order:6}.account-menu-button{margin-left:auto}main{padding:0 12px 20px}.workspace>nav{border-radius:8px}.workspace>nav a{font-size:11px;padding:8px 9px}.dashboard-grid .catalog{padding:18px 14px}.catalog-heading{align-items:flex-start;flex-direction:column}.catalog-heading h2{font-size:22px}.app-catalog-controls{align-items:stretch;flex-direction:column}.app-filters{max-width:100%}.catalog-search{max-width:none;min-width:0}.catalog .apps{grid-template-columns:1fr;gap:9px}.catalog .card,.catalog .card:nth-child(n+4),.catalog .card:last-child{min-height:190px;padding:14px}.dashboard-side{grid-template-columns:1fr}.app-detail-shell{padding:0 16px 18px}.app-detail-heading{grid-template-columns:48px minmax(0,1fr);gap:10px;padding:20px 34px 16px 0}.app-detail-title{grid-column:2;grid-row:1}.app-detail-icon{width:48px;height:48px}.app-detail-current{grid-column:1/-1;grid-row:2}.app-detail-tabs{margin:0 -16px;padding:0 16px}.app-detail-tabs [role=tab]{min-height:42px;padding-inline:10px;font-size:12px}.app-detail-panel{padding-top:16px}.app-overview-grid{grid-template-columns:1fr;gap:14px}.app-detail-facts{padding:14px}.app-latest-release{align-items:flex-start;flex-direction:column}.app-panel-heading{align-items:flex-start;flex-direction:column}.app-version-detail{padding:14px}.app-version-top{flex-direction:column}.app-detail-downloads{padding:12px}#detail{width:calc(100vw - 16px);max-height:92dvh;border-radius:12px}#detail>.close{margin-right:8px}}
+
+/* Account menu follows the compact, nested navigation from the catalog reference. */
+#account-dialog.account-menu-dialog{display:block;overflow:visible}
+#account-dialog.account-menu-dialog .account-menu-root{display:grid;gap:2px;min-width:0;padding:24px 4px 4px}
+#account-dialog.account-menu-dialog .account-menu-profile{display:grid;grid-template-columns:34px minmax(0,1fr) 12px;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 5px;padding:8px;border:0;border-bottom:1px solid #393939;border-radius:5px;background:#1b1b1b;color:#eee;text-align:left;cursor:pointer}
+#account-dialog.account-menu-dialog .account-menu-profile:hover,#account-dialog.account-menu-dialog .account-menu-profile:focus-visible,#account-dialog.account-menu-dialog .account-menu-profile[aria-expanded=true]{background:#292929;box-shadow:inset 2px 0 #76b900;outline:none}
+#account-dialog.account-menu-dialog .account-avatar{width:34px;height:34px;flex-basis:34px;margin:0}
 #account-dialog.account-menu-dialog .account-menu-identity{display:grid;min-width:0;gap:3px}
 #account-dialog.account-menu-dialog .account-menu-identity strong{overflow:hidden;color:#f0f0f0;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
 #account-dialog.account-menu-dialog .account-menu-identity small{overflow:hidden;color:#aaa;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
@@ -601,4 +653,20 @@ footer b{color:#edf0eb}
 .yh-panel label small,.yh-panel .caption{color:#a8ada5}
 .yh-panel #yh-dialog{border-color:#373b36;border-radius:12px;background:#111311}
 @media(max-width:760px){.page-content,.account-page,.yh-panel{padding:18px}.portal-download-banner{align-items:flex-start;flex-direction:column}.portal-download-banner .primary{width:100%;text-align:center}.community-card{min-height:0}.community-card .primary{margin-top:8px}.settings-row{align-items:flex-start;flex-direction:column;gap:8px}.settings-row select{width:100%}}
+
+/* YamaHost loading and failure states stay inside the same neutral graphite system. */
+.yh-panel .yh-loading{min-height:128px;padding:20px;margin:14px 0;border-color:#343834;border-radius:9px;background:#151715;box-shadow:none}
+.yh-panel .yh-loading strong{color:#eef0ec;font-size:18px}
+.yh-panel .yh-loading p{color:#b5bbb2}
+.yh-panel .yh-loading>div>span{color:#a8d85c}
+.yh-panel .yh-spinner{width:34px;height:34px;border-width:3px;border-color:#363a35;border-top-color:#76b900;border-right-color:#a8d85c}
+.yh-panel .yh-load-error{padding:18px;margin:14px 0;border:1px solid #665630;border-radius:9px;background:#1b1811;color:#e3d3ad}
+.yh-panel .yh-load-error strong{color:#f0d699}
+.yh-panel .yh-server-grid{gap:12px;margin:14px 0 20px}
+.yh-panel .yh-server-card{padding:17px;border-color:#303430;border-radius:9px;background:#151715;box-shadow:none}
+.yh-panel .yh-open-server{border-color:#8cc52f;border-radius:7px;background:#76b900;color:#11150b;font-weight:700}
+.yh-panel .yh-open-server:hover{background:#87c900}
+.yh-panel .yh-status,#yh-status{color:#a8d85c}
+.yh-panel .yh-form-error,#yh-status[aria-invalid=true]{color:#e6c982}
+@media(max-width:600px){.yh-panel .yh-loading{min-height:0;padding:16px;gap:12px}.yh-panel .yh-loading strong{font-size:16px}}
 
