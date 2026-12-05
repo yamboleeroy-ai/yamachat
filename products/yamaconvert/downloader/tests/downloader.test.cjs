@@ -54,6 +54,13 @@ async function request(handler, { method = 'GET', url = '/api/status', headers =
 const origin = 'https://yamachat.eu';
 const env = { ALLOWED_ORIGINS: origin, SUPABASE_URL: 'https://auth.example.test', SUPABASE_PUBLISHABLE_KEY: 'public-test-key' };
 const authFetch = async (url, options) => {
+  if (url === 'https://auth.example.test/rest/v1/rpc/yama_my_project_access') {
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers.apikey, env.SUPABASE_PUBLISHABLE_KEY);
+    assert.match(options.headers.authorization, /^Bearer /);
+    assert.deepEqual(JSON.parse(options.body), { p_project: 'yamaconvert' });
+    return { ok: true, json: async () => ({ project_key: 'yamaconvert', read_allowed: true, write_allowed: true }) };
+  }
   assert.equal(url, 'https://auth.example.test/auth/v1/user');
   assert.equal(options.headers.apikey, env.SUPABASE_PUBLISHABLE_KEY);
   assert.match(options.headers.authorization, /^Bearer /);
@@ -156,3 +163,24 @@ test('download reports automated-access checks separately from private content',
   assert.match(JSON.parse(response.body).error, /serveru.*kontrolou automatizovaného přístupu/i);
 });
 
+
+test('cloud quota and download honor live central permissions and fail closed', async () => {
+  for (const [policy, quotaStatus, downloadStatus] of [
+    [{ project_key: 'yamaconvert', read_allowed: false, write_allowed: false }, 403, 403],
+    [{ project_key: 'yamaconvert', read_allowed: true, write_allowed: false }, 200, 403],
+    [{ project_key: 'another-project', read_allowed: true, write_allowed: true }, 503, 503],
+    [null, 503, 503]
+  ]) {
+    const fetchImpl = async (url, opts) => url.endsWith('/rest/v1/rpc/yama_my_project_access') ?
+      { ok: policy !== null, json: async () => policy } : authFetch(url, opts);
+    const handler = makeHandler({ env, fetchImpl, spawnImpl: () => { throw Error('Forbidden download spawned process'); } });
+    const headers = { origin, authorization: 'Bearer fake-access-token-12345678' };
+    const q = await request(handler, { url: '/api/quota', headers });
+    assert.equal(q.status, quotaStatus);
+    const d = await request(handler, { method: 'POST', url: '/api/social-download',
+      headers: { ...headers, 'content-type': 'application/json' },
+      body: JSON.stringify({ url: 'https://youtu.be/abc', format: 'video/mp4', rightsConfirmed: true })
+    });
+    assert.equal(d.status, downloadStatus);
+  }
+});

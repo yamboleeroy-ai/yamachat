@@ -67,7 +67,7 @@ async function readJson(req) {
   });
 }
 
-async function verifyUser(token, env, fetchImpl) {
+async function verifyUser(token, env, fetchImpl, writeRequired) {
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) {
     throw Object.assign(new Error('Přihlášení stahovací služby není nastavené.'), { status: 503 });
   }
@@ -83,6 +83,22 @@ async function verifyUser(token, env, fetchImpl) {
     const user = await response.json();
     if (typeof user.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(user.id)) {
       throw Object.assign(new Error('Účet Yamaportal se nepodařilo ověřit.'), { status: 401 });
+    }
+    // The verified user's token, never a service-role key, authorizes this project.
+    const policyResponse = await fetchImpl(`${base}/rest/v1/rpc/yama_my_project_access`, {
+      method: 'POST',
+      headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ p_project: 'yamaconvert' }),
+      signal: controller.signal,
+      redirect: 'error',
+    });
+    if (!policyResponse.ok) throw Object.assign(new Error('Oprávnění YamaConvert se nepodařilo ověřit.'), { status: 503 });
+    const policy = await policyResponse.json();
+    if (policy?.project_key !== 'yamaconvert' || typeof policy.read_allowed !== 'boolean' || typeof policy.write_allowed !== 'boolean') {
+      throw Object.assign(new Error('Neplatná odpověď správy oprávnění.'), { status: 503 });
+    }
+    if (!policy.read_allowed || (writeRequired && !policy.write_allowed)) {
+      throw Object.assign(new Error('Přístup ke cloudovému stahování YamaConvert je omezen nebo zakázán.'), { status: 403 });
     }
     return user.id;
   } catch (error) {
@@ -136,7 +152,7 @@ function makeHandler({ env = process.env, fetchImpl = fetch, spawnImpl = spawn, 
 
     if (pathname === '/api/quota') {
       let userId;
-      try { userId = await verifyUser(bearer[1], env, fetchImpl); }
+      try { userId = await verifyUser(bearer[1], env, fetchImpl, false); }
       catch (error) { send(res, error.status || 503, { error: error.message }, allowedOrigin); return; }
       try { send(res, 200, await quota.get(userId), allowedOrigin); }
       catch { send(res, 503, { error: 'Denní limit se nepodařilo načíst.' }, allowedOrigin); }
@@ -164,7 +180,7 @@ function makeHandler({ env = process.env, fetchImpl = fetch, spawnImpl = spawn, 
     }
 
     let userId;
-    try { userId = await verifyUser(bearer[1], env, fetchImpl); }
+    try { userId = await verifyUser(bearer[1], env, fetchImpl, true); }
     catch (error) { send(res, error.status || 503, { error: error.message }, allowedOrigin); return; }
     let quotaSnapshot;
     try { quotaSnapshot = await quota.get(userId); }
