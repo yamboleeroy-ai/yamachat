@@ -47,13 +47,13 @@ test('Windows release names and latest manifest use the package version and publ
 });
 
 test('Pages release verification follows the published Web/PWA version independently of Windows',()=>{
-  assert.match(pagesWorkflow,/matchingWebRelease=feed\\.releases\\.find/);
-  assert.match(pagesWorkflow,/matchingWebRelease\.platforms\.includes/);
-  assert.match(pagesWorkflow,/portal-version\\.json/);
-  assert.doesNotMatch(pagesWorkflow,/products\\/yamaportal\\/package\\.json.*?portal-version/);
-  assert.match(pagesBuilder,/resolveYamaportalWebVersion\\(releaseFeed\\)/);
-  assert.doesNotMatch(pagesBuilder,/version:portalPackage\\.version/);
-  assert.match(pagesWorkflow,/web-dist\\/portal-version\\.json/);
+  assert.ok(pagesWorkflow.includes('matchingWebRelease=feed.releases.find'));
+  assert.ok(pagesWorkflow.includes('matchingWebRelease.platforms.includes'));
+  assert.ok(pagesWorkflow.includes('portal-version.json'));
+  assert.equal(pagesWorkflow.includes("portalVersion=JSON.parse(fs.readFileSync('products/yamaportal/package.json'"),false);
+  assert.ok(pagesBuilder.includes('resolveYamaportalWebVersion(releaseFeed)'));
+  assert.equal(pagesBuilder.includes('version:portalPackage.version'),false);
+  assert.ok(pagesWorkflow.includes('web-dist/portal-version.json'));
 });
 
 test('production Pages deployment is limited to verified release feed and explicit existing web hotfix paths',()=>{
