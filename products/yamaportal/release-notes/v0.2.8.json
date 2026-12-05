@@ -1,0 +1,9 @@
+{
+  "kind": "update",
+  "title": "Yamaportal 0.2.8",
+  "summary": "Dobrovolná podpora vývoje Yama ekosystému přes QR platby s automatickým párováním příchozích plateb.",
+  "details": "Web/PWA přidává dobrovolné příspěvky přes QR platbu s variabilním symbolem a automatickým párováním přes Fio API. Přispět lze anonymně i bez registrace; veřejně se přezdívka a částka zobrazí pouze se souhlasem. Administrace nabízí historii a přehled příspěvků. Všechny Yama aplikace zůstávají zdarma. Toto vydání se týká Web/PWA; Windows balíček zůstává ve verzi 0.2.7.",
+  "platforms": [
+    "Web / PWA"
+  ]
+}

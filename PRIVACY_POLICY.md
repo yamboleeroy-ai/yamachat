@@ -85,6 +85,12 @@ Pokud uživatel odešle zpětnou vazbu nebo kontaktuje provozovatele, zpracováv
 se obsah zprávy, identifikace odesílatele a údaje potřebné k vyřízení
 požadavku.
 
+### Dobrovolná podpora vývoje přes Fio banku
+
+Příspěvky jsou dobrovolné; žádná aplikace Yama se tím nestává placenou. Podpora slouží na zdokonalování a vývoj aplikací, provoz serverů a rozšiřování Yama ekosystému. Portal zpracovává částku, jedinečný variabilní symbol, stav a čas příspěvku a technický identifikátor pohybu Fio. Přihlášený účet se může propojit s příspěvkem kvůli historii účtu a poděkování. Host může přispět bez účtu.
+
+Základní nastavení je anonymní ve veřejném přehledu. Přezdívka, částka a datum se zobrazí jen po výslovném souhlasu; uživatel může zveřejnění později odvolat. Fio API token s oprávněním pouze pro čtení je uložen jako tajný serverový údaj. Jména a účty protistran se do databáze Portalu neukládají. Portal krátkodobě uchovává nevratný HMAC otisk síťové adresy pro omezení zneužití. Záznamy plateb se uchovávají v rozsahu potřebném pro ověření příspěvku, správu přehledu a právní povinnosti. Platební údaje karet se nezpracovávají.
+
 ## 3. Proč údaje zpracováváme a na jakém právním základě
 
 Osobní údaje jsou zpracovávány pouze pro konkrétní účely a na odpovídajícím

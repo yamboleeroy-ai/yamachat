@@ -14,6 +14,7 @@ const html=fs.readFileSync(path.join(product,'preview','dist','index.html'),'utf
 const releaseWorkflow=fs.readFileSync(path.join(root,'.github','workflows','yamaportal-release.yml'),'utf8');
 const pagesWorkflow=fs.readFileSync(path.join(root,'.github','workflows','yamaportal-pages-production.yml'),'utf8');
 const pagesBuilder=fs.readFileSync(path.join(root,'scripts','prepare-cloudflare-pages.mjs'),'utf8');
+const donationsFunction=fs.readFileSync(path.join(root,'supabase','functions','yama-donations','index.ts'),'utf8');
 
 test('Yamaportal release version has one package source and complete release notes',()=>{
   assert.match(pkg.version,/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/);
@@ -56,9 +57,19 @@ test('production Pages deployment is limited to verified release feed and explic
   assert.ok(releaseWorkflow.includes('/actions/workflows/yamaportal-pages-production.yml/dispatches'));
 });
 
+test('donation endpoint rejects opaque origins and keeps Fio access server-side',()=>{
+  assert.ok(donationsFunction.includes("'yamachat.eu'"));
+  assert.ok(donationsFunction.includes("'www.yamachat.eu'"));
+  assert.equal(donationsFunction.includes("if (origin === 'null') return true"),false);
+  assert.equal(donationsFunction.includes("'Access-Control-Allow-Origin': '*'"),false);
+  assert.ok(donationsFunction.includes("Deno.env.get('FIO_API_TOKEN')"));
+  assert.equal((app+links+html).includes('FIO_API_TOKEN'),false);
+  assert.equal((app+links+html).includes('fioapi.fio.cz'),false);
+});
+
 test('Yamaportal is listed with working web, PWA and current download routes',()=>{
   assert.match(app,/id:'yamaportal',name:'Yamaportal',icon:'yamaportal\.png'/);
-  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert','write','yamatranslate','yamahost-launcher','azeroth-kingdoms'\]\)/);
+  assert.match(app,/cards\(\['yamaportal','chat','search','help','view','convert','write','yamatranslate','yamalink','yamahost-launcher','azeroth-kingdoms'\]\)/);
   assert.match(app,/id==='yamaportal'\?'<button class="primary" data-detail="yamaportal"/);
   assert.match(links,/Otevřít web \/ PWA/);
   assert.match(links,/data-portal-route="stazeni"/);
