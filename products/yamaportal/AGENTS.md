@@ -17,3 +17,10 @@ Tato pravidla platí pro každou novou aplikaci a změnu existujícího propojen
 10. Při zavedení této historie pro existující aplikaci doplň všechny dříve vydané verze, které lze doložit důvěryhodnými zdroji. Neznámá data nebo změny nevymýšlej; označ je jako historický záznam s neověřenými podrobnostmi. Každý release feed, katalogová karta, detail a stránka aktualizací musí ukazovat tutéž ověřenou verzi pro danou platformu. Aplikaci nepovažuj za vydanou jen podle vývojového buildu nebo místního souboru.
 11. Před nasazením ověř, že se nový release zobrazuje v historii, předchozí záznamy zůstaly dostupné, karta a detail ukazují shodnou verzi a všechny nabízené soubory odpovídají právě vydanému balíčku. Nasazení vzhledu ani samotné přidání aplikace nevydá novou verzi aplikace.
 
+
+
+## Vizuál a vydávání Yamaportalu
+
+- Drž se aktuálního motivu z `marketplace-theme.css`: téměř černé pozadí, grafitové plochy a okraje, světlý text a výchozí zelený akcent. Nové části musí podporovat uživatelskou barvu z `user-theme.css`; nepřidávej modré ani tyrkysové karty.
+- Chyby zobrazuj červeně a přístupně přes stavovou oblast.
+- Každé vydání zaznamenej do `release-feed.json` a poznámek verze, aktualizuj `package.json`, `portal-version.json` a cache Service Workeru. Platformy a verze v katalogu uváděj podle skutečně vydaných balíčků.
