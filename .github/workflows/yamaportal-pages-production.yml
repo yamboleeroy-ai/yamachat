@@ -55,10 +55,11 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs');
           const feed=JSON.parse(fs.readFileSync('web-dist/release-feed.json','utf8'));
-          const portalVersion=JSON.parse(fs.readFileSync('products/yamaportal/package.json','utf8')).version;
           const publishedVersion=JSON.parse(fs.readFileSync('web-dist/portal-version.json','utf8')).version;
-          if(publishedVersion!==portalVersion) throw Error(`Web version ${publishedVersion} differs from package ${portalVersion}`);
-          if(!feed.releases.some(item=>item.id===`yamaportal:v${portalVersion}`)) throw Error(`Published Yamaportal release entry is missing for ${portalVersion}`);
+          const webReleases=feed.releases.filter(item=>item.app==='yamaportal'&&Array.isArray(item.platforms)&&item.platforms.includes('Web / PWA')).sort((a,b)=>Date.parse(b.releasedAt)-Date.parse(a.releasedAt));
+          const latestWebRelease=webReleases[0];
+          if(!latestWebRelease||publishedVersion!==latestWebRelease.version) throw Error(`Web version ${publishedVersion} differs from latest Web/PWA release ${latestWebRelease?.version||'missing'}`);
+          if(latestWebRelease.id!==`yamaportal:v${publishedVersion}`) throw Error(`Published Yamaportal Web/PWA release entry is missing for ${publishedVersion}`);
           if(!feed.releases.some(item=>item.id==='yamaconvert:1.0.0')) throw Error('YamaConvert release entry is missing');
           const convert=JSON.parse(fs.readFileSync('web-dist/yamaconvert/manifest.webmanifest','utf8'));
           if(convert.name!=='YamaConvert'||convert.start_url!=='./'||convert.scope!=='./'||convert.display!=='standalone') throw Error('YamaConvert Android PWA manifest is invalid');
@@ -92,7 +93,7 @@ jobs:
           RELEASE_ID: ${{ inputs.release_id }}
         run: |
           set -euo pipefail
-          PORTAL_RELEASE_ID="yamaportal:v$(node -p "require('./products/yamaportal/package.json').version")"
+          PORTAL_RELEASE_ID="$(node -e "const f=require('./release-feed.json');const r=f.releases.filter(x=>x.app==='yamaportal'&&Array.isArray(x.platforms)&&x.platforms.includes('Web / PWA')).sort((a,b)=>Date.parse(b.releasedAt)-Date.parse(a.releasedAt))[0];if(!r)process.exit(1);process.stdout.write(r.id)")"
           for attempt in $(seq 1 18); do
             if curl -fsS "https://yamachat.eu/release-feed.json?release-check=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/yamaportal-release-check.json" && grep -Fq "$PORTAL_RELEASE_ID" "$RUNNER_TEMP/yamaportal-release-check.json" && { test -z "$RELEASE_ID" || grep -Fq "$RELEASE_ID" "$RUNNER_TEMP/yamaportal-release-check.json"; }; then break; fi
             if [ "$attempt" -eq 18 ]; then echo 'Production release feed did not become available'; exit 1; fi
