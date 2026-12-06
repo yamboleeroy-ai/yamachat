@@ -923,3 +923,46 @@ footer b{color:#edf0eb}
 
 /* Keep the YamaLink release panel at the detail column width in both tabs and narrow layouts. */
 #detail .app-detail-downloads .yamalink-release{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+
+/* Neutral graphite surfaces for every app detail; reserve Yama green for accents and actions. */
+#detail .app-detail-heading{
+  border-bottom-color:#393939!important;
+  background:linear-gradient(110deg,#171717,#111 72%)!important
+}
+#detail .app-detail-icon{
+  border-color:#3b3b3b!important;
+  background:#1b1b1b!important
+}
+#detail .app-detail-current,
+#detail .app-detail-facts{
+  border-color:#393939!important;
+  background:#171717!important
+}
+#detail .app-detail-current strong{color:#d8e6c6!important}
+#detail .app-overview-section{
+  border-color:#393939!important;
+  background:#171717!important
+}
+#detail .app-latest-release{
+  border-color:#393939!important;
+  background:#171717!important
+}
+#detail .app-detail-downloads{
+  border-color:#393939!important;
+  background:#141414!important
+}
+#detail .app-detail-downloads .yamalink-release{
+  border-color:#393939!important;
+  background:#141414!important
+}
+#detail .app-detail-downloads .yamalink-release-heading{
+  border-color:#393939!important;
+  background:#0b0b0b!important
+}
+#detail .app-detail-downloads .yamalink-release-grid>section{
+  border-color:#393939!important;
+  background:#171717!important
+}
+#detail .app-detail-downloads .yamalink-release-footer{
+  border-top-color:#393939!important
+}
