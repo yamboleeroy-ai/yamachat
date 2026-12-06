@@ -2,7 +2,7 @@ name: Yamaportal design preview
 
 on:
   push:
-    branches: [yamaportal-v0.2.8-release]
+    branches: [yamaportal-v0.2.8-release, yamaportal-app-overviews-20261206]
     paths:
       - 'products/yamaportal/preview/dist/**'
       - 'scripts/build-web.mjs'
