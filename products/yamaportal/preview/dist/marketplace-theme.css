@@ -920,3 +920,6 @@ footer b{color:#edf0eb}
   #detail .app-detail-downloads .yamalink-release-actions>.primary,
   #detail .app-detail-downloads .yamalink-release-actions>.secondary{width:100%!important;flex:1 1 100%!important}
 }
+
+/* Keep the YamaLink release panel at the detail column width in both tabs and narrow layouts. */
+#detail .app-detail-downloads .yamalink-release{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
