@@ -966,3 +966,192 @@ footer b{color:#edf0eb}
 #detail .app-detail-downloads .yamalink-release-footer{
   border-top-color:#393939!important
 }
+
+/* One shared release/download card shell across every app detail. */
+#detail .app-detail-downloads .app-download-card{
+  display:grid!important;
+  gap:15px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:clamp(16px,2.4vw,24px)!important;
+  box-sizing:border-box!important;
+  border:1px solid #393939!important;
+  border-radius:12px!important;
+  background:#141414!important;
+  color:#ededed!important
+}
+#detail .app-detail-downloads .app-download-card__header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(190px,260px)!important;
+  align-items:center!important;
+  gap:16px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:14px!important;
+  border:1px solid #393939!important;
+  border-radius:9px!important;
+  background:#0b0b0b!important
+}
+#detail .app-detail-downloads .app-download-card__identity{
+  display:flex!important;
+  align-items:center!important;
+  gap:13px!important;
+  min-width:0!important
+}
+#detail .app-detail-downloads .app-download-card__icon{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 56px!important;
+  width:56px!important;
+  height:56px!important;
+  overflow:hidden!important;
+  border:1px solid #393939!important;
+  border-radius:9px!important;
+  background:#171717!important
+}
+#detail .app-detail-downloads .app-download-card__icon .app-icon{
+  display:block!important;
+  width:46px!important;
+  height:46px!important;
+  object-fit:contain!important;
+  border-radius:6px!important;
+  background:transparent!important
+}
+#detail .app-detail-downloads .app-download-card__heading{min-width:0!important}
+#detail .app-detail-downloads .app-download-card__platform{
+  margin:0 0 4px!important;
+  color:#b7c889!important;
+  font-size:10px!important;
+  line-height:1.4!important;
+  letter-spacing:.14em!important;
+  text-transform:uppercase!important
+}
+#detail .app-detail-downloads .app-download-card__heading h4{
+  margin:0!important;
+  color:#f2f2f2!important;
+  font-size:clamp(18px,2.6vw,24px)!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important
+}
+#detail .app-detail-downloads .app-download-card__version{
+  display:grid!important;
+  gap:5px!important;
+  min-width:0!important;
+  padding:11px 12px!important;
+  border:1px solid #393939!important;
+  border-radius:8px!important;
+  background:#171717!important
+}
+#detail .app-detail-downloads .app-download-card__version span{
+  color:#a7a7a7!important;
+  font-size:10px!important
+}
+#detail .app-detail-downloads .app-download-card__version strong{
+  color:#d5e5bb!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere!important
+}
+#detail .app-detail-downloads .app-download-card__content{
+  display:grid!important;
+  gap:13px!important;
+  min-width:0!important
+}
+#detail .app-detail-downloads .app-download-card__intro{
+  margin:0!important;
+  color:#c7c7c7!important;
+  font-size:13px!important;
+  line-height:1.6!important
+}
+#detail .app-detail-downloads .app-download-card__actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0!important;
+  padding:0!important
+}
+#detail .app-detail-downloads .app-download-card__actions>a,
+#detail .app-detail-downloads .app-download-card__actions>button{
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:9px 14px!important;
+  border-radius:8px!important;
+  line-height:1.35!important;
+  text-align:center!important;
+  text-decoration:none!important
+}
+#detail .app-detail-downloads .app-download-card__empty{
+  padding:13px 14px!important;
+  border:1px solid #393939!important;
+  border-radius:8px!important;
+  background:#171717!important;
+  color:#b8b8b8!important;
+  font-size:12px!important;
+  line-height:1.55!important
+}
+#detail .app-detail-downloads .app-download-card .caption{
+  margin:0!important;
+  color:#a7a7a7!important;
+  font-size:12px!important;
+  line-height:1.55!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  min-width:0!important;
+  margin:0!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-grid>section{
+  min-width:0!important;
+  margin:0!important;
+  padding:15px!important;
+  border:1px solid #393939!important;
+  border-radius:9px!important;
+  background:#171717!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-grid h3{
+  margin:0 0 9px!important;
+  color:#ededed!important;
+  font-size:14px!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-grid p{
+  margin:0 0 9px!important;
+  color:#c2c2c2!important;
+  font-size:13px!important;
+  line-height:1.55!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-grid p:last-child{margin-bottom:0!important}
+#detail .app-detail-downloads .app-download-card .yamalink-release-footer{
+  margin:0!important;
+  padding:12px 0 0!important;
+  border:0!important;
+  border-top:1px solid #393939!important;
+  background:transparent!important;
+  color:#bdbdbd!important;
+  font-size:12px!important;
+  line-height:1.55!important
+}
+#detail .app-detail-downloads .app-download-card .yamalink-release-footer p{margin:4px 0 0!important}
+#detail .app-detail-downloads .app-download-card .yamalink-key-fingerprint{
+  display:block!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important
+}
+@media(max-width:680px){
+  #detail .app-detail-downloads .app-download-card__header{grid-template-columns:1fr!important}
+  #detail .app-detail-downloads .app-download-card__version{margin-left:69px!important}
+  #detail .app-detail-downloads .app-download-card__actions{align-items:stretch!important;gap:9px!important}
+  #detail .app-detail-downloads .app-download-card__actions>a,
+  #detail .app-detail-downloads .app-download-card__actions>button{width:100%!important;flex:1 1 100%!important}
+  #detail .app-detail-downloads .app-download-card .yamalink-release-grid{grid-template-columns:1fr!important}
+}
