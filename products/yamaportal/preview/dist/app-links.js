@@ -34,7 +34,7 @@
       chat:'Webové spuštění a stažení vedou na oficiální Yamachat.',
       search:'Android, Windows a iPhone/iPad mají samostatné odkazy podle dostupné platformy.',
       help:'Instalátor a portable ZIP jsou dostupné po ověření distribučního zdroje.',
-      view:'Android APK i Windows instalátor a portable ZIP mají vlastní verze. Windows varianta používá ruční přihlášení e-mailem a heslem.',
+      view:'Android APK i Windows instalátor a portable ZIP mají vlastní verze. Windows varianta používá ruční přihlášení e-mailem a heslem. Fyzický Android test jsme zde samostatně neprovedli.',
       'yamahost-launcher':'Rozbal celý ZIP a spusť YamaHost.exe. Při aktualizaci zachovej původní složku s uživatelskými daty.',
       convert:'Windows aplikace běží místně. Odkazy zachovávají dostupné Android, Windows a webové varianty.',
       write:'Windows 10/11 x64. Instalační soubor není digitálně podepsán; aktualizaci uživatel potvrzuje.',
