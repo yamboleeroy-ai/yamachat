@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "YamaLink",
-  "keyId": "yamalink-release-2026-01",
+  "keyId": "yamalink-release-2026-12",
   "algorithm": "Ed25519",
   "publicKeySpkiBase64": "MCowBQYDK2VwAyEAOT/l7nZQ8FUtxAIyoP21UnFas7FFIrcEc4l4sHs9GLI=",
   "spkiSha256": "6dcd0da807ef4c384cfdc1ee78882416358735216f8eb87015ab5dee2dafea72",
