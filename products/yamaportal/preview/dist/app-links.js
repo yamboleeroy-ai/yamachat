@@ -5,18 +5,47 @@
   links.convert=[['convert-android','Stáhnout Android APK','https://updates.yamachat.eu/yamaconvert/YamaConvert-Android-latest.apk'],['convert-android-pwa','Otevřít Android PWA','https://yamachat.eu/yamaconvert/'],['convert-windows','Instalátor pro Windows (.exe)','https://updates.yamachat.eu/yamaconvert/YamaConvert-Setup-latest.exe'],['convert-windows-portable','Windows portable (.zip)','https://updates.yamachat.eu/yamaconvert/YamaConvert-Portable-latest.zip']];
   links.write=[['write-installer','Stáhnout pro Windows 0.9.2 (.exe)','https://updates.yamachat.eu/yamawrite/YamaWrite-Setup-0.9.2-x64.exe']];
   links.yamatranslate=[['translate-installer','Stáhnout pro Windows 0.24.1 (.exe)','https://updates.yamachat.eu/yamatranslate/YamaTranslate-Setup-0.24.1-x64.exe']];
-  // This versioned artifact was downloaded and SHA-256 verified by release CI.
   const publishedWrite=Object.freeze({id:'write-installer',url:links.write[0][2],available:true,status:200,version:'0.9.2'});
+  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function verified(report,id){
-    // A dated availability snapshot is release metadata, not an expiring link.
-    // Keep known official downloads until an explicit failed check replaces them.
     let results=Array.isArray(report?.results)?report.results:[];
-    // Offline, stale or unavailable snapshots must not hide a verified release.
-    // Explicit negative records still suppress the download link.
     if(id==='write'&&!results.some(item=>item?.id==='write-installer'))results=[...results,publishedWrite];
     return (links[id]||[]).filter(([key,,url])=>results.some(result=>result?.id===key&&result.url===url&&result.available===true&&result.status===200)).map(([,label,url])=>({label,url}));
   }
-  function markup(report,id){if(id==='yamaportal')return '<div class="app-actions"><a class="secondary" href="https://yamachat.eu/" target="_blank" rel="noopener noreferrer">Otevřít web / PWA ↗</a><button class="secondary" type="button" data-portal-route="stazeni">Windows a PWA ke stažení →</button><button class="secondary" type="button" data-portal-route="aktualizace">Historie aktualizací →</button></div><p class="caption">Instalátor a portable verze se nabízejí jen při potvrzené dostupnosti.</p>';const actions=id==='convert'?links.convert.map(([,label,url])=>({label,url})):verified(report,id);const note=id==='yamatranslate'?'Windows 10/11 x64. Překlad je offline. Instalátor není digitálně podepsán. Aktualizaci uživatel potvrzuje.':id==='write'?'Windows 10/11 x64. Instalační soubor není digitálně podepsán. Aktualizace se zatím instalují ručně.':id==='yamahost-launcher'?'Rozbal celý ZIP a spusť YamaHost.exe. Při aktualizaci zachovej původní složku se světy, herními soubory a propojením. Server hry se stahuje samostatně; instalace sama hostování nespustí. Webový panel najdeš také v hlavním menu YamaHost.':id==='convert'?'Pro stahování z veřejných sociálních odkazů použij aplikaci. Android APK stahuje přímo v telefonu; Windows aplikace běží místně v počítači. Web a PWA zůstávají pro převod souborů v zařízení. Instalátor vytvoří zástupce; přenosnou ZIP verzi rozbal a spusť Start-YamaConvert.cmd.':id==='view'?'YamaView Android 1.6.9 přidává ruční přihlášení e-mailem a heslem přes společný účet Yamaportal a bezpečný návrat z OAuth. Windows instalátor i portable ZIP zůstávají ve verzi 1.6.8. Fyzický Android test jsme zde samostatně neprovedli.':'Instalátor i portable jsou určené pro Windows.';const native=typeof YamaNativeUI!=="undefined"?YamaNativeUI.markup(id):"";return actions.length||native?`<div class="app-actions">${native}${actions.map(action=>{const href=id==='chat'&&action.url==='https://yamachat.eu/yamachat.html'?standaloneChatUrl(action.url):action.url;return `<a class="secondary" href="${href}" target="_blank" rel="noopener noreferrer">${action.label} ↗</a>`}).join('')}</div><p class="caption">${note}</p>`:(links[id]?.length?'<p class="caption" role="status">'+(report?'Odkazy se nepodařilo načíst. Obnov stránku a zkus to znovu.':'Načítám odkazy ke stažení…')+'</p>':'');}
+  function cardShell({app,version,iconHTML='',contentHTML='',className=''}){
+    const name=typeof app==='string'?app:app?.name||'Aplikace';
+    const platform=typeof app==='string'?'':app?.platform||'';
+    const cls=('app-download-card '+className).trim();
+    return '<article class="'+escape(cls)+'" data-app-download-card><header class="app-download-card__header"><div class="app-download-card__identity"><span class="app-download-card__icon">'+iconHTML+'</span><div class="app-download-card__heading"><p class="app-download-card__platform">'+escape(platform)+'</p><h4>'+escape(name)+'</h4></div></div><aside class="app-download-card__version"><span>Aktuální verze</span><strong>'+escape(version||'Podrobnosti se připravují')+'</strong></aside></header><div class="app-download-card__content">'+contentHTML+'</div></article>';
+  }
+  function markup(report,app,options={}){
+    const id=typeof app==='string'?app:app?.id||'';
+    const appData=typeof app==='string'?{id,name:app,platform:''}:app||{id:'',name:'Aplikace',platform:''};
+    let actions=id==='yamaportal'?[
+      '<button class="secondary" type="button" data-portal-route="stazeni">Windows a PWA ke stažení →</button>',
+      '<button class="secondary" type="button" data-portal-route="aktualizace">Historie aktualizací →</button>'
+    ]:id==='azeroth-kingdoms'?(options.primaryAction?[options.primaryAction]:[]):id==='convert'?(links.convert||[]).map(([,label,url])=>({label,url})).map(action=>'<a class="secondary" href="'+escape(action.url)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>'):verified(report,id).map(action=>{
+      const href=id==='chat'&&action.url==='https://yamachat.eu/yamachat.html'?standaloneChatUrl(action.url):action.url;
+      return '<a class="secondary" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>';
+    });
+    if(id==='yamaportal')actions.unshift('<a class="secondary" href="https://yamachat.eu/" target="_blank" rel="noopener noreferrer">Otevřít web / PWA ↗</a>');
+    const notes={
+      yamaportal:'Web, PWA a Windows se otevírají nebo stahují přes oficiální sekce Yamaportalu.',
+      chat:'Webové spuštění a stažení vedou na oficiální Yamachat.',
+      search:'Android, Windows a iPhone/iPad mají samostatné odkazy podle dostupné platformy.',
+      help:'Instalátor a portable ZIP jsou dostupné po ověření distribučního zdroje.',
+      view:'Android APK i Windows instalátor a portable ZIP mají vlastní verze.',
+      'yamahost-launcher':'Rozbal celý ZIP a spusť YamaHost.exe. Při aktualizaci zachovej původní složku s uživatelskými daty.',
+      convert:'Odkazy zachovávají dostupné Android, Windows a webové varianty.',
+      write:'Windows 10/11 x64. Instalační soubor není digitálně podepsán; aktualizaci uživatel potvrzuje.',
+      yamatranslate:'Windows 10/11 x64. Překlad je offline; instalátor není digitálně podepsán.',
+      'azeroth-kingdoms':'Hra se otevírá ve webovém prohlížeči.'
+    };
+    const hasActions=actions.length>0;
+    const message=hasActions?'Odkazy níže odpovídají dostupným možnostem této aplikace.':'Pro tuto aplikaci zatím není potvrzené veřejné stažení.';
+    const content='<p class="app-download-card__intro">'+escape(message)+'</p>'+(hasActions?'<div class="app-actions app-download-card__actions">'+actions.join('')+'</div>':'<div class="app-download-card__empty" role="status">Stažení se připravuje nebo není pro tuto platformu dostupné.</div>')+(notes[id]?'<p class="caption">'+escape(notes[id])+'</p>':'');
+    return cardShell({app:appData,version:options.version||appData.status,iconHTML:options.iconHTML||'',contentHTML:content});
+  }
   function standaloneChatUrl(fallback){try{if(typeof location!=='undefined'&&/^https?:$/.test(location.protocol))return new URL('/yamachat.html',location.origin).href;}catch{}return fallback;}
-  return {verified,markup};
+  return {verified,markup,cardShell};
 });
