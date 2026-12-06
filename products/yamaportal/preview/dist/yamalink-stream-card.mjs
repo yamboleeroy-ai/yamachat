@@ -52,25 +52,16 @@ export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, p
     <footer class="yamalink-release-footer">
       <div><strong>Autor a vývojář: Lukáš Hubáček – The Yambo</strong><p>Dobrovolná podpora pomáhá financovat další vývoj. Používání aplikace na ní nezávisí.</p></div>
     </footer>
-    <div class="yamalink-donation-slot" data-yamalink-donation></div>
+    <section class="yamalink-source-note yamalink-support-note"><h3>Podpora vývoje</h3>
+      <p>YamaLink zůstává zdarma. Dobrovolný příspěvek pomůže s dalším vývojem.</p>
+      <a class="primary" href="#domu" data-portal-route="domu">Dobrovolně podpořit vývoj →</a>
+    </section>
     <div class="yamalink-release-actions">
       <button class="primary" type="button" data-download disabled>Stažení Public Beta</button>
       <a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK</a>
     </div>
     <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`;
   host.replaceChildren(card);
-
-  const donationSlot = card.querySelector('[data-yamalink-donation]');
-  if (window.YamaDonations?.homeMarkup && window.YamaDonations?.mountHome) {
-    donationSlot.innerHTML = window.YamaDonations.homeMarkup()
-      .replace('id="podpora"', 'id="yamalink-podpora"')
-      .replace('id="donation-title"', 'id="yamalink-donation-title"')
-      .replace('aria-labelledby="donation-title"', 'aria-labelledby="yamalink-donation-title"');
-    const donationHome = donationSlot.querySelector('[data-donation-home]');
-    if (donationHome) void window.YamaDonations.mountHome(donationHome);
-  } else {
-    donationSlot.innerHTML = '<section class="yamalink-source-note"><h3>Dobrovolná podpora</h3><p>Možnosti podpory najdeš na hlavní stránce YamaPortalu.</p><a href="#podpora">Otevřít podporu</a></section>';
-  }
 
   const button = card.querySelector('[data-download]');
   const status = card.querySelector('.yamalink-release-status');
