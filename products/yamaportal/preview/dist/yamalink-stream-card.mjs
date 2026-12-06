@@ -15,56 +15,28 @@ export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, p
       <h2>YamaLink <span>0.2.58</span></h2>
       <p class="yamalink-beta-badge">PUBLIC BETA · připravuje se</p></div>
     </header>
-    <p class="yamalink-lead">Hraj na počítači vzdáleně z konzole PlayStation 4 nebo PlayStation 5 a uprav si obraz i ovládání podle svého.</p>
+    <p class="yamalink-lead">Balíčky a dostupnost stahování najdeš na této kartě. Funkce, požadavky a podrobnosti o YamaLinku jsou v záložce Přehled.</p>
     <div class="yamalink-release-grid">
-      <section><h3>Co YamaLink nabízí</h3><ul>
-        <li>PS4 a PS5 Remote Play, průvodce prvním připojením a hledání konzole v místní síti.</li>
-        <li>Ovládání klávesnicí, myší nebo gamepadem.</li>
-        <li>YamaFrame pro generování mezisnímků a plynulejší obraz; v rychlých scénách se mohou objevit artefakty.</li>
-        <li>Nastavení obrazu, škálování a ostření; volitelná NVIDIA RTX Super Resolution na podporovaném hardwaru.</li>
-        <li>Herní překrytí a překlad titulků do češtiny v reálném čase.</li>
-        <li>Rozlišení a obnovovací frekvence se nastavují podle možností počítače a displeje.</li>
-      </ul></section>
-      <section><h3>Vývojová a testovací sestava</h3><ul>
-        <li>AMD Ryzen 7 9800X3D, 64 GB RAM</li>
-        <li>NVIDIA GeForce RTX 5070 Ti · 16 GB VRAM</li>
-        <li>PlayStation 5 Slim · 4K UHD · 60 Hz</li>
-      </ul><p class="yamalink-note">Tohle je sestava použitá při vývoji a testování, nikoli minimální systémový požadavek. Konkrétní výkon závisí na PC, síti, hře a nastavení.</p></section>
+      <section class="yamalink-release-info">
+        <h3>Dostupné vydání</h3>
+        <p>Stav stažení ověřuje Portál podle distribučního manifestu. Public Beta 0.2.58 se připravuje.</p>
+        <p>Instalátor stahuj pouze z oficiálního YamaPortalu.</p>
+      </section>
+      <section class="yamalink-key-note">
+        <h3>Ověření oficiálního vydání</h3>
+        <p>Instalátor ověř podpisem Ed25519 a kontrolním součtem SHA-256. Důvěřuj pouze klíči, jehož otisk odpovídá tomuto záznamu.</p>
+        <code class="yamalink-key-fingerprint">6d:cd:0d:a8:07:ef:4c:38:4c:fd:c1:ee:78:88:24:16:35:87:35:21:6f:8e:b8:70:15:ab:5d:ee:2d:af:ea:72</code>
+        <p><a href="./yamalink/Yama-Release-Ed25519.pub" target="_blank" rel="noopener noreferrer">Stáhnout veřejný podpisový klíč</a></p>
+      </section>
     </div>
-    <section class="yamalink-requirements-note"><h3>Základní požadavky</h3>
-      <p>Windows 10 nebo 11 (64bit), konzole PS4 nebo PS5 a místní síť pro připojení. NVIDIA obrazové funkce vyžadují kompatibilní grafickou kartu. Minimální konfigurace zatím nebyla spolehlivě změřena; uvedená sestava je pouze vývojová a testovací.</p>
-    </section>
-    <section class="yamalink-dll-note"><h3>Volitelná knihovna NVIDIA</h3>
-      <p><code>NvOFFRUC.dll</code> není součástí instalátoru. YamaLink obsahuje návod, jak ji získat z oficiálního NVIDIA Optical Flow SDK a přidat ručně přímo v aplikaci. Základní funkce zůstávají dostupné i bez ní.</p>
-    </section>
-    <section class="yamalink-beta-note"><h3>Aktivní vývoj</h3>
-      <p>YamaLink je nezávislý projekt, na kterém autor intenzivně pokračuje. YamaFrame generuje mezisnímky pro plynulejší obraz, v náročných scénách se ale mohou objevit deformace nebo duchy objektů. Kvalita a výkon se liší podle hardwaru a nastavení.</p>
-    </section>
-    <section class="yamalink-beta-note"><h3>Informace k veřejné beta verzi</h3>
-      <p>YamaLink je aktivně vyvíjený projekt. Společnost NVIDIA jsem kontaktoval za účelem vyjasnění licenčních podmínek využívaných obrazových technologií a možností jejich budoucí integrace. Na oficiální vyjádření zatím čekám.</p>
-      <p>Aplikace je vydávána jako Public Beta, proto se mohou vyskytnout chyby, problémy s kompatibilitou nebo nestabilita. Budu rád za zpětnou vazbu, hlášení chyb i případnou dobrovolnou finanční podporu dalšího vývoje.</p>
-    </section>
-    <section class="yamalink-source-note"><h3>Zdrojové kódy a licence</h3>
-      <p>Zdrojový balíček pro vydání se připravuje. Současný pracovní archiv není úplný, proto ho zatím nenabízíme jako odpovídající zdrojový kód.</p>
-      <button class="secondary" type="button" disabled>Zdrojové soubory · připravujeme</button>
-    </section>
-    <section class="yamalink-key-note"><h3>Ověření oficiálního vydání</h3>
-      <p>Instalátor Public Beta ověřuj podpisem Ed25519 a kontrolním součtem SHA-256. Důvěřuj pouze klíči, jehož otisk odpovídá tomuto záznamu na oficiálním YamaPortalu.</p>
-      <code class="yamalink-key-fingerprint">6d:cd:0d:a8:07:ef:4c:38:4c:fd:c1:ee:78:88:24:16:35:87:35:21:6f:8e:b8:70:15:ab:5d:ee:2d:af:ea:72</code>
-      <p><a href="./yamalink/Yama-Release-Ed25519.pub" target="_blank" rel="noopener noreferrer">Stáhnout veřejný podpisový klíč</a></p>
-    </section>
     <footer class="yamalink-release-footer">
-      <div><strong>Autor a vývojář: Lukáš Hubáček – The Yambo</strong><p>Dobrovolná podpora pomáhá financovat další vývoj. Používání aplikace na ní nezávisí.</p></div>
+      <div><strong>Autor a vývojář: Lukáš Hubáček – The Yambo</strong><p>YamaLink i ostatní aplikace zůstávají zdarma. Podpora vývoje je dobrovolná.</p></div>
     </footer>
-    <section class="yamalink-source-note yamalink-support-note"><h3>Podpora vývoje</h3>
-      <p>YamaLink zůstává zdarma. Dobrovolný příspěvek pomůže s dalším vývojem.</p>
-      <a class="primary" href="#domu" data-portal-route="domu">Dobrovolně podpořit vývoj →</a>
-    </section>
     <div class="yamalink-release-actions">
       <button class="primary" type="button" data-download disabled>Stažení Public Beta</button>
       <a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK</a>
     </div>
-    <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`;
+    <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`
   host.replaceChildren(card);
 
   const button = card.querySelector('[data-download]');
