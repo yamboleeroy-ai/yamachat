@@ -5,17 +5,10 @@ const EXPECTED_VERSION = '0.2.58';
 const EXPECTED_CHANNEL = 'public-beta';
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, portal=window.YamaPortalIntegration) {
-  const card = document.createElement('section');
-  card.className = 'yamalink-release';
-  card.innerHTML = `
-    <header class="yamalink-release-heading">
-      <img src="./yamalink-icon.png" alt="">
-      <div><p class="yamalink-release-kicker">YAMA LINK · WINDOWS</p>
-      <h2>YamaLink <span>0.2.58</span></h2>
-      <p class="yamalink-beta-badge">PUBLIC BETA · připravuje se</p></div>
-    </header>
-    <p class="yamalink-lead">Balíčky a dostupnost stahování najdeš na této kartě. Funkce, požadavky a podrobnosti o YamaLinku jsou v záložce Přehled.</p>
+export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, portal=window.YamaPortalIntegration, info={}) {
+  const app = info.app || {name:'YamaLink',platform:'Windows 10 / 11 · x64'};
+  const body = `
+    <p class="app-download-card__intro">Ověřené soubory a jejich stav jsou uvedené níže. Funkce a požadavky YamaLinku najdeš v záložce Přehled.</p>
     <div class="yamalink-release-grid">
       <section class="yamalink-release-info">
         <h3>Dostupné vydání</h3>
@@ -32,11 +25,21 @@ export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, p
     <footer class="yamalink-release-footer">
       <div><strong>Autor a vývojář: Lukáš Hubáček – The Yambo</strong><p>YamaLink i ostatní aplikace zůstávají zdarma. Podpora vývoje je dobrovolná.</p></div>
     </footer>
-    <div class="yamalink-release-actions">
-      <button class="primary" type="button" data-download disabled>Stažení Public Beta</button>
-      <a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK</a>
+    <div class="app-actions app-download-card__actions">
+      <button class="primary" type="button" data-download disabled>Stáhnout Public Beta</button>
+      <a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK ↗</a>
     </div>
     <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`;
+  const html = window.YamaAppLinks.cardShell({
+    app,
+    version: info.version || app.status || 'Public Beta 0.2.58 se připravuje',
+    iconHTML: info.iconHTML || '<img class="app-icon" src="./yamalink-icon.png" alt="">',
+    contentHTML: body,
+    className: 'yamalink-release'
+  });
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const card = template.content.firstElementChild;
   host.replaceChildren(card);
 
   const button = card.querySelector('[data-download]');
