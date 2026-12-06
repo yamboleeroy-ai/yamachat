@@ -40,6 +40,10 @@ export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, p
     <section class="yamalink-beta-note"><h3>Aktivní vývoj</h3>
       <p>YamaLink je nezávislý projekt, na kterém autor intenzivně pokračuje. YamaFrame generuje mezisnímky pro plynulejší obraz, v náročných scénách se ale mohou objevit deformace nebo duchy objektů. Kvalita a výkon se liší podle hardwaru a nastavení.</p>
     </section>
+    <section class="yamalink-beta-note"><h3>Informace k veřejné beta verzi</h3>
+      <p>YamaLink je aktivně vyvíjený projekt. Společnost NVIDIA jsem kontaktoval za účelem vyjasnění licenčních podmínek využívaných obrazových technologií a možností jejich budoucí integrace. Na oficiální vyjádření zatím čekám.</p>
+      <p>Aplikace je vydávána jako Public Beta, proto se mohou vyskytnout chyby, problémy s kompatibilitou nebo nestabilita. Budu rád za zpětnou vazbu, hlášení chyb i případnou dobrovolnou finanční podporu dalšího vývoje.</p>
+    </section>
     <section class="yamalink-source-note"><h3>Zdrojové kódy a licence</h3>
       <p>Zdrojový balíček pro vydání se připravuje. Současný pracovní archiv není úplný, proto ho zatím nenabízíme jako odpovídající zdrojový kód.</p>
       <button class="secondary" type="button" disabled>Zdrojové soubory · připravujeme</button>
