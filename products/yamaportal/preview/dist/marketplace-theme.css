@@ -1155,3 +1155,12 @@ footer b{color:#edf0eb}
   #detail .app-detail-downloads .app-download-card__actions>button{width:100%!important;flex:1 1 100%!important}
   #detail .app-detail-downloads .app-download-card .yamalink-release-grid{grid-template-columns:1fr!important}
 }
+
+/* Desktop actions share a row; the same controls stack with full width on small screens. */
+#detail .app-detail-downloads .app-download-card__actions{
+  flex-direction:row!important;
+  justify-content:flex-start!important
+}
+@media(max-width:680px){
+  #detail .app-detail-downloads .app-download-card__actions{flex-direction:column!important}
+}
