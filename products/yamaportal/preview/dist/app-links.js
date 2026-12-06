@@ -34,9 +34,9 @@
       chat:'Webové spuštění a stažení vedou na oficiální Yamachat.',
       search:'Android, Windows a iPhone/iPad mají samostatné odkazy podle dostupné platformy.',
       help:'Instalátor a portable ZIP jsou dostupné po ověření distribučního zdroje.',
-      view:'Android APK i Windows instalátor a portable ZIP mají vlastní verze.',
+      view:'Android APK i Windows instalátor a portable ZIP mají vlastní verze. Windows varianta používá ruční přihlášení e-mailem a heslem.',
       'yamahost-launcher':'Rozbal celý ZIP a spusť YamaHost.exe. Při aktualizaci zachovej původní složku s uživatelskými daty.',
-      convert:'Odkazy zachovávají dostupné Android, Windows a webové varianty.',
+      convert:'Windows aplikace běží místně. Odkazy zachovávají dostupné Android, Windows a webové varianty.',
       write:'Windows 10/11 x64. Instalační soubor není digitálně podepsán; aktualizaci uživatel potvrzuje.',
       yamatranslate:'Windows 10/11 x64. Překlad je offline; instalátor není digitálně podepsán.',
       'azeroth-kingdoms':'Hra se otevírá ve webovém prohlížeči.'
