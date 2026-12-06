@@ -36,7 +36,7 @@ export async function mountYamaLinkRelease(host, account=window.YamaAccountUI, p
       <button class="primary" type="button" data-download disabled>Stažení Public Beta</button>
       <a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK</a>
     </div>
-    <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`
+    <p class="yamalink-release-status" role="status" aria-live="polite">Veřejné stažení bude zapnuto po ověření vydání.</p>`;
   host.replaceChildren(card);
 
   const button = card.querySelector('[data-download]');
