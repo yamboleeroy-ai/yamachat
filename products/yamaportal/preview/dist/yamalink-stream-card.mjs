@@ -3,8 +3,8 @@ import {privateReleaseClient} from './yamalink-private-client.mjs';
 
 const EXPECTED_VERSION='0.2.58';
 const EXPECTED_CHANNEL='public-beta';
-const KEY_FINGERPRINT='6dcd0da807ef4c384cfdc1ee78882416358735216f8eb87015ab5dee2dafea72';
-const KEY_SPKI='MCowBQYDK2VwAyEAOT/l7nZQ8FUtxAIyoP21UnFas7FFIrcEc4l4sHs9GLI=';
+const KEY_FINGERPRINT='146bda922452cfd1c69cae0cabab26e71281bee2a66fa3c1d449689d3d2465b1';
+const KEY_SPKI='MCowBQYDK2VwAyEAL+39M/KhrZB0dDJgCmjTIcV9iyvF8o1KatLMX9XIBwM=';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 
@@ -47,7 +47,7 @@ export async function mountYamaLinkRelease(host,account=window.YamaAccountUI,por
     <p class="app-download-card__intro">Public Beta 0.2.58 pro Windows. Vyber instalační EXE nebo přenosný ZIP; oba balíčky se ověřují podpisem Ed25519 a kontrolními součty SHA-256.</p>
     <div class="yamalink-release-grid">
       <section class="yamalink-release-info"><h3>Public Beta 0.2.58</h3><p>Beta je aktivně vyvíjena a může obsahovat chyby, potíže s kompatibilitou nebo nestabilitu. Výsledek YamaFrame se může v rychlých scénách lišit.</p><p>Balíčky obsahují NvOFFRUC.dll. NVIDIA jsme kontaktovali k vyjasnění licenčních podmínek; na oficiální vyjádření čekáme.</p></section>
-      <section class="yamalink-key-note"><h3>Ověření vydání</h3><p>Portál ověřuje podpis Ed25519 a SHA-256. Důvěřuj pouze klíči s tímto otiskem.</p><code class="yamalink-key-fingerprint">6d:cd:0d:a8:07:ef:4c:38:4c:fd:c1:ee:78:88:24:16:35:87:35:21:6f:8e:b8:70:15:ab:5d:ee:2d:af:ea:72</code><p><a href="./yamalink/Yama-Release-Ed25519.pub" target="_blank" rel="noopener noreferrer">Veřejný podpisový klíč</a></p></section>
+      <section class="yamalink-key-note"><h3>Ověření vydání</h3><p>Portál ověřuje podpis Ed25519 a SHA-256. Důvěřuj pouze klíči s tímto otiskem.</p><code class="yamalink-key-fingerprint">14:6b:da:92:24:52:cf:d1:c6:9c:ae:0c:ab:ab:26:e7:12:81:be:e2:a6:6f:a3:c1:d4:49:68:9d:3d:24:65:b1</code><p><a href="./yamalink/Yama-Release-Ed25519.pub" target="_blank" rel="noopener noreferrer">Veřejný podpisový klíč</a></p></section>
     </div>
     <footer class="yamalink-release-footer"><div><strong>Autor a vývojář: Lukáš Hubáček – The Yambo</strong><p>Aplikace je zdarma. Finanční podpora vývoje je dobrovolná.</p></div></footer>
     <div class="app-actions app-download-card__actions"><button class="primary" type="button" data-download="YamaLink-Setup-0.2.58.exe" disabled>Instalační EXE</button><button class="secondary" type="button" data-download="YamaLink-Portable-0.2.58.zip" disabled>Portable ZIP</button><a class="secondary" href="https://developer.nvidia.com/opticalflow/download" target="_blank" rel="noopener noreferrer">Oficiální NVIDIA SDK ↗</a></div>
