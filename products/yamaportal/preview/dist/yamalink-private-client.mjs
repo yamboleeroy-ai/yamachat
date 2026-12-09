@@ -1,12 +1,13 @@
-// Candidate browser adapter for the private R2 gateway; not enabled on the live portal.
+// Authenticated browser adapter for the private Cloudflare R2 release gateway.
 const ENDPOINT = 'https://link-download.yamachat.eu';
+const ALLOWED = /^(?:windows\/0\.2\.34\/part-00[0-4]|windows\/0\.2\.58\/(?:YamaLink-Setup-0\.2\.58\.exe|YamaLink-Portable-0\.2\.58\.zip)\.part-00[0-4])$/;
 export function privateReleaseClient(supabase) {
   return {
     auth: supabase.auth,
     storage: {from(bucket) {
       if(bucket !== 'yamalink-releases') throw new Error('Invalid release bucket');
       return {async download(path) {
-        if(!/^windows\/0\.2\.34\/part-00[0-4]$/.test(path)) return {data:null,error:new Error('Invalid release path')};
+        if(typeof path !== 'string' || !ALLOWED.test(path)) return {data:null,error:new Error('Invalid release path')};
         const {data,error}=await supabase.auth.getSession();
         const token=data?.session?.access_token;
         if(error || typeof token!=='string' || !token) return {data:null,error:new Error('Přihlas se znovu.')};
