@@ -1,35 +1,85 @@
 {
   "product": "YamaLink",
-  "channel": "development",
-  "version": "0.2.34",
-  "filename": "YamaLink-Setup-0.2.34-alfa.exe",
-  "totalBytes": 202436528,
-  "sha256": "286ad5177af1bb4043d63b259bb6f7dd236c4651f98af8410087096211ce9c58",
-  "parts": [
-    {
-      "path": "windows/0.2.34/part-000",
-      "size": 41943040,
-      "sha256": "f7aaaa76cba1bbd271afba6fe967985a132381b42b0c1c1b337d2abda4ee8e0a"
+  "channel": "public-beta",
+  "version": "0.2.58",
+  "keyFingerprint": "146bda922452cfd1c69cae0cabab26e71281bee2a66fa3c1d449689d3d2465b1",
+  "signedManifest": "35c8d69bd9105071cbf4610bc3ced16297c87a8d2fe98c5a6ba0e01bea697c97  YamaLink-Setup-0.2.58.exe\nf30d177ec787343c92f5f354a6579ad601d4592a41dfa6e7fa0a1c4aee767058  YamaLink-Setup-0.2.58.exe.part-000\nd809a79d96a44f86b02c85033a3100caac96f2bfe42381b981dc9198c42144ce  YamaLink-Setup-0.2.58.exe.part-001\n3f0faead15b964ec60aa2c9787040e6bb381c1ca59ee58b3c1d821b182cfc526  YamaLink-Setup-0.2.58.exe.part-002\ned04ddaf01e617311e9582d3d34d988520f2e0e48b6280e57ba8224900693e5f  YamaLink-Setup-0.2.58.exe.part-003\n9170275d37af8b2c9745336d98161bfca29f418fb93893dfd4a49a1925edd4be  YamaLink-Setup-0.2.58.exe.part-004\ne33f5d144b708fdab379b2b6782b1d7a6d229bcab5d94e5386517a5f2b900de0  YamaLink-Portable-0.2.58.zip\n199f11a9485ff2cda5d79ac70dc9618db947ce9a8b02bfbf1ad346121fb940bc  YamaLink-Portable-0.2.58.zip.part-000\ndb8ea6bff6b51a83ac792e7971d853fc5a4e73eb711ad4ffe75b7b8b672038ab  YamaLink-Portable-0.2.58.zip.part-001\ne3b65f5a7e53d53ace442212b662a519652a4f18365f9200354035afa808beab  YamaLink-Portable-0.2.58.zip.part-002\ncddf79aac99f1a6304f2722f958ac36b3eb2c6bf4920cb9ef595262c5fa4c537  YamaLink-Portable-0.2.58.zip.part-003\n23f9e9030ca1033ad615dfd9ed9687b6a799f8a4788f4ac205ac6d08734b67ff  YamaLink-Portable-0.2.58.zip.part-004\n",
+  "signatureBase64": "SQuRmwYPG7Qatw7zLwq3t3qCQ/KFN22X2LIOLBpDuV/kl1TQjc4FDHIX1Y3L/qsGU2UhQWX6DHIsbCSyzFfJAA==",
+  "artifacts": {
+    "YamaLink-Setup-0.2.58.exe": {
+      "filename": "YamaLink-Setup-0.2.58.exe",
+      "size": 148912902,
+      "sha256": "35c8d69bd9105071cbf4610bc3ced16297c87a8d2fe98c5a6ba0e01bea697c97",
+      "parts": [
+        {
+          "name": "YamaLink-Setup-0.2.58.exe.part-000",
+          "path": "windows/0.2.58/YamaLink-Setup-0.2.58.exe.part-000",
+          "size": 36700160,
+          "sha256": "f30d177ec787343c92f5f354a6579ad601d4592a41dfa6e7fa0a1c4aee767058"
+        },
+        {
+          "name": "YamaLink-Setup-0.2.58.exe.part-001",
+          "path": "windows/0.2.58/YamaLink-Setup-0.2.58.exe.part-001",
+          "size": 36700160,
+          "sha256": "d809a79d96a44f86b02c85033a3100caac96f2bfe42381b981dc9198c42144ce"
+        },
+        {
+          "name": "YamaLink-Setup-0.2.58.exe.part-002",
+          "path": "windows/0.2.58/YamaLink-Setup-0.2.58.exe.part-002",
+          "size": 36700160,
+          "sha256": "3f0faead15b964ec60aa2c9787040e6bb381c1ca59ee58b3c1d821b182cfc526"
+        },
+        {
+          "name": "YamaLink-Setup-0.2.58.exe.part-003",
+          "path": "windows/0.2.58/YamaLink-Setup-0.2.58.exe.part-003",
+          "size": 36700160,
+          "sha256": "ed04ddaf01e617311e9582d3d34d988520f2e0e48b6280e57ba8224900693e5f"
+        },
+        {
+          "name": "YamaLink-Setup-0.2.58.exe.part-004",
+          "path": "windows/0.2.58/YamaLink-Setup-0.2.58.exe.part-004",
+          "size": 2112262,
+          "sha256": "9170275d37af8b2c9745336d98161bfca29f418fb93893dfd4a49a1925edd4be"
+        }
+      ]
     },
-    {
-      "path": "windows/0.2.34/part-001",
-      "size": 41943040,
-      "sha256": "909282936269b0336c61f782856cd586cb22a9a61b85acdb8d5c5f522487d037"
-    },
-    {
-      "path": "windows/0.2.34/part-002",
-      "size": 41943040,
-      "sha256": "1a915f89877b202b4b877b6aeacc0e78f1a3affb9f518407873bd1f2c66c13de"
-    },
-    {
-      "path": "windows/0.2.34/part-003",
-      "size": 41943040,
-      "sha256": "4ce7d68b5e0e99eae2b29b2f264ad6960b2f3555cda846f8b6b56d4311d615a2"
-    },
-    {
-      "path": "windows/0.2.34/part-004",
-      "size": 34664368,
-      "sha256": "cf793efa80e0984d6c2e7600ff2358f443b0d03fd17e30567a7c00468e579581"
+    "YamaLink-Portable-0.2.58.zip": {
+      "filename": "YamaLink-Portable-0.2.58.zip",
+      "size": 175242103,
+      "sha256": "e33f5d144b708fdab379b2b6782b1d7a6d229bcab5d94e5386517a5f2b900de0",
+      "parts": [
+        {
+          "name": "YamaLink-Portable-0.2.58.zip.part-000",
+          "path": "windows/0.2.58/YamaLink-Portable-0.2.58.zip.part-000",
+          "size": 36700160,
+          "sha256": "199f11a9485ff2cda5d79ac70dc9618db947ce9a8b02bfbf1ad346121fb940bc"
+        },
+        {
+          "name": "YamaLink-Portable-0.2.58.zip.part-001",
+          "path": "windows/0.2.58/YamaLink-Portable-0.2.58.zip.part-001",
+          "size": 36700160,
+          "sha256": "db8ea6bff6b51a83ac792e7971d853fc5a4e73eb711ad4ffe75b7b8b672038ab"
+        },
+        {
+          "name": "YamaLink-Portable-0.2.58.zip.part-002",
+          "path": "windows/0.2.58/YamaLink-Portable-0.2.58.zip.part-002",
+          "size": 36700160,
+          "sha256": "e3b65f5a7e53d53ace442212b662a519652a4f18365f9200354035afa808beab"
+        },
+        {
+          "name": "YamaLink-Portable-0.2.58.zip.part-003",
+          "path": "windows/0.2.58/YamaLink-Portable-0.2.58.zip.part-003",
+          "size": 36700160,
+          "sha256": "cddf79aac99f1a6304f2722f958ac36b3eb2c6bf4920cb9ef595262c5fa4c537"
+        },
+        {
+          "name": "YamaLink-Portable-0.2.58.zip.part-004",
+          "path": "windows/0.2.58/YamaLink-Portable-0.2.58.zip.part-004",
+          "size": 28441463,
+          "sha256": "23f9e9030ca1033ad615dfd9ed9687b6a799f8a4788f4ac205ac6d08734b67ff"
+        }
+      ]
     }
-  ]
+  }
 }
+
