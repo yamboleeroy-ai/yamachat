@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamalink:0.2.58-public-beta",
+      "app": "yamalink",
+      "kind": "update",
+      "version": "0.2.58 Public Beta",
+      "title": "YamaLink 0.2.58 Public Beta",
+      "summary": "Instalační EXE a portable ZIP jsou dostupné na kartě YamaLink. Oba balíčky obsahují NvOFFRUC.dll.",
+      "details": "YamaLink je aktivně vyvíjený beta projekt; mohou se objevit chyby, potíže s kompatibilitou nebo nestabilita. V rychlých scénách se mohou objevit obrazové artefakty. NVIDIA byla kontaktována s žádostí o licenční vyjasnění a její oficiální odpověď se očekává. Dobrovolná podpora vývoje je dostupná na kartě aplikace.",
+      "releasedAt": "2026-12-09T15:00:00+01:00",
+      "platforms": [
+        "Windows instalační EXE",
+        "Windows portable ZIP"
+      ]
+    },
+    {
       "id": "yamahost:0.13.5-beta.1",
       "app": "yamahost",
       "kind": "update",
