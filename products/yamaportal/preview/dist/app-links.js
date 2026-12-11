@@ -12,6 +12,23 @@
     if(id==='write'&&!results.some(item=>item?.id==='write-installer'))results=[...results,publishedWrite];
     return (links[id]||[]).filter(([key,,url])=>results.some(result=>result?.id===key&&result.url===url&&result.available===true&&result.status===200)).map(([,label,url])=>({label,url}));
   }
+  const hostedDownloads = new Set([
+    "https://updates.yamachat.eu/yamasearch/YamaSearch-Setup-latest.exe",
+    "https://updates.yamachat.eu/yamasearch/YamaSearch-Portable-latest.zip",
+    "https://updates.yamachat.eu/yamasearch/YamaSearch-Android-latest.apk",
+    "https://updates.yamachat.eu/yamahelp/YamaHelp-Setup-latest.exe",
+    "https://updates.yamachat.eu/yamahelp/YamaHelp-Portable-latest.zip",
+    "https://updates.yamachat.eu/yamaview/YamaView-Setup-1.6.8.exe",
+    "https://updates.yamachat.eu/yamaview/YamaView-Portable-1.6.8.zip",
+    "https://updates.yamachat.eu/yamaview/YamaView-Android-1.6.9.apk",
+    "https://updates.yamachat.eu/yamaconvert/YamaConvert-Setup-latest.exe",
+    "https://updates.yamachat.eu/yamaconvert/YamaConvert-Portable-latest.zip",
+    "https://updates.yamachat.eu/yamaconvert/YamaConvert-Android-latest.apk",
+    "https://updates.yamachat.eu/yamatranslate/YamaTranslate-Setup-0.24.1-x64.exe",
+  ]);
+  function downloadHref(url){
+    return hostedDownloads.has(url)?'/install/'+url.slice(url.lastIndexOf('/')+1):url;
+  }
   function cardShell({app,version,iconHTML='',contentHTML='',className=''}){
     const name=typeof app==='string'?app:app?.name||'Aplikace';
     const platform=typeof app==='string'?'':app?.platform||'';
@@ -24,8 +41,8 @@
     let actions=id==='yamaportal'?[
       '<button class="secondary" type="button" data-portal-route="stazeni">Windows a PWA ke stažení →</button>',
       '<button class="secondary" type="button" data-portal-route="aktualizace">Historie aktualizací →</button>'
-    ]:id==='azeroth-kingdoms'?(options.primaryAction?[options.primaryAction]:[]):id==='convert'?(links.convert||[]).map(([,label,url])=>({label,url})).map(action=>'<a class="secondary" href="'+escape(action.url)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>'):verified(report,id).map(action=>{
-      let href=action.url;
+    ]:id==='azeroth-kingdoms'?(options.primaryAction?[options.primaryAction]:[]):id==='convert'?(links.convert||[]).map(([,label,url])=>({label,url})).map(action=>'<a class="secondary" href="'+escape(downloadHref(action.url))+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>'):verified(report,id).map(action=>{
+      let href=downloadHref(action.url);
       if(id==='write')href='/yamawrite-installer';
       if(id==='chat'&&action.url==='https://yamachat.eu/yamachat.html')href=standaloneChatUrl(action.url);
       return '<a class="secondary" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>';
