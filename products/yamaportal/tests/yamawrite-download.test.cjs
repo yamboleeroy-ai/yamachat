@@ -56,7 +56,7 @@ test('production download prefers verified home storage and falls back to R2',as
    global.fetch=async (target,options)=>{
     assert.equal(target,home);
     assert.equal(options.method,'HEAD');
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     return new Response(null,{status,headers:{'content-length':String(size)}});
    };
    const reply=await onRequestGet();
