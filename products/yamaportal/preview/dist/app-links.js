@@ -25,7 +25,9 @@
       '<button class="secondary" type="button" data-portal-route="stazeni">Windows a PWA ke stažení →</button>',
       '<button class="secondary" type="button" data-portal-route="aktualizace">Historie aktualizací →</button>'
     ]:id==='azeroth-kingdoms'?(options.primaryAction?[options.primaryAction]:[]):id==='convert'?(links.convert||[]).map(([,label,url])=>({label,url})).map(action=>'<a class="secondary" href="'+escape(action.url)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>'):verified(report,id).map(action=>{
-      const href=id==='chat'&&action.url==='https://yamachat.eu/yamachat.html'?standaloneChatUrl(action.url):action.url;
+      let href=action.url;
+      if(id==='write')href='/yamawrite-installer';
+      if(id==='chat'&&action.url==='https://yamachat.eu/yamachat.html')href=standaloneChatUrl(action.url);
       return '<a class="secondary" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+escape(action.label)+' ↗</a>';
     });
     if(id==='yamaportal')actions.unshift('<a class="secondary" href="https://yamachat.eu/" target="_blank" rel="noopener noreferrer">Otevřít web / PWA ↗</a>');
