@@ -41,7 +41,30 @@ test('YamaWrite catalog version and verified detail download remain available be
  assert.match(context.card,/class="card app-write"/);
  assert.doesNotMatch(context.card,/Připravuje se/);
  const detailLinks=links.markup(null,'write');
- assert.ok(detailLinks.includes(url));
+ assert.ok(detailLinks.includes('href="/yamawrite-installer"'));
  assert.ok(detailLinks.includes('Stáhnout pro Windows 0.9.2'));
  assert.ok(!app.includes('checkYamaWriteDownload'));
+});
+
+test('production download prefers verified home storage and falls back to R2',async()=>{
+ const source=fs.readFileSync(path.join(root,'functions/yamawrite-installer.js'),'utf8');
+ const {onRequestGet}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+ const saved=global.fetch;
+ const home='https://downloads-test.yamachat.eu/files/YamaWrite-Setup-0.9.2-x64.exe';
+ try{
+  for(const [status,size,destination] of [[200,52672230,home],[200,123,url],[526,0,url]]){
+   global.fetch=async (target,options)=>{
+    assert.equal(target,home);
+    assert.equal(options.method,'HEAD');
+    assert.equal(options.redirect,'error');
+    return new Response(null,{status,headers:{'content-length':String(size)}});
+   };
+   const reply=await onRequestGet();
+   assert.equal(reply.status,302);
+   assert.equal(reply.headers.get('cache-control'),'no-store');
+   assert.equal(reply.headers.get('location'),destination);
+  }
+  global.fetch=async()=>{throw Error('offline');};
+  assert.equal((await onRequestGet()).headers.get('location'),url);
+ }finally{global.fetch=saved;}
 });
