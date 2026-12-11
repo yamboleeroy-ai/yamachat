@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "id": "yamaportal:web-v0.3.0",
+      "app": "yamaportal",
+      "kind": "update",
+      "version": "0.3.0",
+      "title": "YamaPortal 0.3.0",
+      "summary": "Nová prezentace aplikací a vlastních technologií.",
+      "details": "Produktové stránky, YamaRender Engine™, YamaServer a podpora vývoje s možností kopírování platebních údajů.",
+      "releasedAt": "2026-12-11T17:00:00Z",
+      "platforms": [
+        "Web / PWA"
+      ]
+    },
+    {
       "id": "yamaportal:v0.2.7",
       "app": "yamaportal",
       "kind": "update",
